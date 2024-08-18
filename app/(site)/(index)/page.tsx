@@ -1,9 +1,12 @@
-import Image from "next/image";
+import AuthForm from "@/components/custom/form";
+import { TabsComponent } from "@/components/custom/tabs";
 
-export default function Home() {
+const Home = () => {
   return (
-    <main className="flex min-h-full flex-col justify-center py-12 sm:px-6 lg:px-8">
-      Hello Messenger
+    <main>
+      <TabsComponent/>
     </main>
   );
-}
+};
+
+export default Home;
