@@ -6,6 +6,7 @@ import { ThemeProvider } from "@/components/theme-provider";
 import { NavbarComponent } from "@/components/custom/navbar";
 import { Toaster } from "@/components/ui/toaster"
 import QueryProvider from "@/lib/query";
+import AuthContext from "@/lib/context/AuthContext";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -28,12 +29,14 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
+          <AuthContext>
           <QueryProvider>
             <NavbarComponent />
             {children}
+            <Toaster />
           </QueryProvider>
+          </AuthContext>
         </ThemeProvider>
-        <Toaster />
       </body>
     </html>
   );

@@ -6,10 +6,9 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { AuthFormType, LOGIN, REGISTER } from "@/components/custom/tabs";
 import { Button } from "@/components/ui/button";
 import { Form } from "@/components/ui/form";
-import { useState } from "react";
 import { Loader2 } from "lucide-react";
 import axios from "axios";
-import { toast, useToast } from "@/components/ui/use-toast"
+import { toast } from "@/components/ui/use-toast";
 
 import {
   loginFormSchema,
@@ -18,15 +17,16 @@ import {
 
 import { FormFieldComponent } from "@/components/custom/form_field";
 import { useQuery, useQueryClient, useMutation } from "react-query";
+import { signIn, SignInResponse, useSession } from "next-auth/react";
+import { useEffect } from "react";
+import { useRouter } from "next/navigation";
 
 interface AuthFormProps {
   type: AuthFormType;
-  buttonText: string;
 }
 
-export const AuthForm: React.FC<AuthFormProps> = ({ type, buttonText }) => {
+export const AuthForm: React.FC<AuthFormProps> = ({ type }) => {
   const schema = type === LOGIN ? loginFormSchema : registerFormSchema;
-  const { toast } = useToast()
   const form = useForm<z.infer<typeof schema>>({
     resolver: zodResolver(schema),
     defaultValues: {
@@ -36,25 +36,48 @@ export const AuthForm: React.FC<AuthFormProps> = ({ type, buttonText }) => {
     },
   });
 
+  const session = useSession();
+  const router = useRouter();
+  useEffect(() => {
+    if (session?.status === "authenticated"){
+      router.push("/users");
+    }
+  }, [session?.status, router]);
+
   const { mutate: loginUser, isLoading: isLoginLoading } = useMutation(
-    (data: z.infer<typeof schema>) => {
-      const response = axios.post("/api/login", data);
+    async (data: z.infer<typeof schema>) => {
+      const response = await signIn("credentials", {
+        redirect: false,
+        email: data.emailAddress,
+        password: data.password,
+      });
+      if (!response || !response.ok) {
+        throw new Error("Invalid credentials");
+      }
       return response;
     },
     {
       onSuccess: (data) => {
-
+        toast({
+          title: "Login successful!",
+          duration: 3000,
+          description: "You are now logged in",
+        });
+        router.push("/users");
       },
-      onError: (error) => {
-
+      onError: (error: Error) => {
+        console.log(error);
+        toast({
+          variant: "destructive",
+          title: "Oops something went wrong!",
+          duration: 3000,
+          description: error.message,
+        });
       },
     }
   );
 
-  const {
-    mutate: registerUser,
-    isLoading: isRegisterLoading
-  } = useMutation(
+  const { mutate: registerUser, isLoading: isRegisterLoading } = useMutation(
     (data: z.infer<typeof schema>) => {
       const response = axios.post("/api/register", data);
       console.log(response);
@@ -62,17 +85,22 @@ export const AuthForm: React.FC<AuthFormProps> = ({ type, buttonText }) => {
     },
     {
       onSuccess: (data) => {
+        signIn("credentials", {data});
         toast({
           title: "User registered!",
-          description: "You can now login",
-        })
+          duration: 3000,
+          description: "You are now logged in",
+        });
+        router.push("/users");
       },
       onError: (error) => {
+        console.log(error);
         toast({
           variant: "destructive",
-          title: "User registered!",
-          description: "You can now login",
-        })
+          title: "Oops something went wrong!",
+          duration: 3000,
+          description: "An error occurred while registering user",
+        });
       },
     }
   );

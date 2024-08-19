@@ -27,7 +27,7 @@ export const CardComponent: React.FC<AuthFormProps> = ({ type }) => {
       </CardHeader>
 
       <CardContent className="space-y-2 pb-2">
-        <AuthForm type={type} buttonText={type} />
+        <AuthForm type={type}  />
       </CardContent>
 
       <CardFooter className="flex flex-col justify-center">

@@ -38,7 +38,7 @@ model Account {
   userId String @db.ObjectId
   type String
   provider String
-  prodiverAccountId String
+  providerAccountId String
   refresh_token String? @db.String
   access_token String? @db.String
   expires_at Int? 
@@ -49,7 +49,7 @@ model Account {
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
-  @@unique([provider, prodiverAccountId])
+  @@unique([provider, providerAccountId])
 }
 
 model Conversation{

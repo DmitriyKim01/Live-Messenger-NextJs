@@ -8,7 +8,7 @@ interface SocialButtonProps {
   style?: string;
   title: string;
   disabled?: boolean;
-  onClick: () => void;
+  onClickEvent: () => void;
 }
 
 export const SocialButton: React.FC<SocialButtonProps> = ({
@@ -16,14 +16,14 @@ export const SocialButton: React.FC<SocialButtonProps> = ({
   style,
   title,
   disabled,
-  onClick,
+  onClickEvent,
 }) => {
   return (
     <Button
       type="button"
       variant="outline"
       className={style}
-      onClick={onClick}
+      onClick={onClickEvent}
       disabled={disabled}
     >
       {!disabled && (
