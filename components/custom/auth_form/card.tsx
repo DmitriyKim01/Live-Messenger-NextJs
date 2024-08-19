@@ -1,7 +1,7 @@
-import { AuthForm } from "@/components/custom/form";
-import { SeparatorComponent } from "@/components/custom/separator";
-import { SocialForm } from "@/components/custom/social_form";
-import { AuthFormType } from "@/components/custom/tabs";
+import { AuthForm } from "@/components/custom/auth_form/form";
+import { SeparatorComponent } from "@/components/custom/auth_form/separator";
+import { SocialForm } from "@/components/custom/auth_form/social_form";
+import { AuthFormType } from "@/components/custom/auth_form/tabs";
 
 interface AuthFormProps {
   type: AuthFormType;

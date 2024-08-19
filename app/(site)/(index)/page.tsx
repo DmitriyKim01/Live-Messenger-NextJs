@@ -1,5 +1,5 @@
-import AuthForm from "@/components/custom/form";
-import { TabsComponent } from "@/components/custom/tabs";
+import AuthForm from "@/components/custom/auth_form/form";
+import { TabsComponent } from "@/components/custom/auth_form/tabs";
 
 const Home = () => {
   return (

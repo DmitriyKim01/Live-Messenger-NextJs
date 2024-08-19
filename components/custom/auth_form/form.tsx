@@ -3,7 +3,7 @@
 import * as z from "zod";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { AuthFormType, LOGIN, REGISTER } from "@/components/custom/tabs";
+import { AuthFormType, LOGIN, REGISTER } from "@/components/custom/auth_form/tabs";
 import { Button } from "@/components/ui/button";
 import { Form } from "@/components/ui/form";
 import { Loader2 } from "lucide-react";
@@ -15,7 +15,7 @@ import {
   registerFormSchema,
 } from "@/lib/forms_schema/schemas";
 
-import { FormFieldComponent } from "@/components/custom/form_field";
+import { FormFieldComponent } from "@/components/custom/auth_form/form_field";
 import { useQuery, useQueryClient, useMutation } from "react-query";
 import { signIn, SignInResponse, useSession } from "next-auth/react";
 import { useEffect } from "react";

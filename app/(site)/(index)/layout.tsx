@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
-import "./globals.css";
+import "@/public/globals.css";
 
 import { ThemeProvider } from "@/components/theme-provider";
 import { NavbarComponent } from "@/components/custom/navbar";

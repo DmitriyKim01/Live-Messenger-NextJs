@@ -1,6 +1,6 @@
 "use client";
 
-import SocialButton from "@/components/custom/social_button";
+import SocialButton from "@/components/custom/auth_form/social_button";
 import { BsGithub } from "react-icons/bs";
 import { FaGoogle } from "react-icons/fa";
 import { signIn } from "next-auth/react";
