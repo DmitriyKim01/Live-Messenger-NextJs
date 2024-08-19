@@ -3,7 +3,9 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 
 import { ThemeProvider } from "@/components/theme-provider";
-import { NavbarComponent }  from "@/components/custom/navbar";
+import { NavbarComponent } from "@/components/custom/navbar";
+import { Toaster } from "@/components/ui/toaster"
+import QueryProvider from "@/lib/query";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -18,7 +20,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body className={inter.className}>
         <ThemeProvider
           attribute="class"
@@ -26,9 +28,12 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          <NavbarComponent/>
-          {children}
+          <QueryProvider>
+            <NavbarComponent />
+            {children}
+          </QueryProvider>
         </ThemeProvider>
+        <Toaster />
       </body>
     </html>
   );

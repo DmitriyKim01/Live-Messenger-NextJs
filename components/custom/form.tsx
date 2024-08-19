@@ -8,29 +8,16 @@ import { Button } from "@/components/ui/button";
 import { Form } from "@/components/ui/form";
 import { useState } from "react";
 import { Loader2 } from "lucide-react";
+import axios from "axios";
+import { toast, useToast } from "@/components/ui/use-toast"
+
+import {
+  loginFormSchema,
+  registerFormSchema,
+} from "@/lib/forms_schema/schemas";
 
 import { FormFieldComponent } from "@/components/custom/form_field";
-
-const loginFormSchema = z.object({
-  emailAddress: z.string().email(),
-  password: z.string().min(8).max(100),
-});
-
-const registerFormSchema = z
-  .object({
-    emailAddress: z.string().email(),
-    password: z.string().min(8).max(100),
-    confirmPassword: z.string().min(8).max(100),
-  })
-  .refine(
-    (data) => {
-      return data.password === data.confirmPassword;
-    },
-    {
-      message: "Passwords do not match",
-      path: ["confirmPassword"],
-    }
-  );
+import { useQuery, useQueryClient, useMutation } from "react-query";
 
 interface AuthFormProps {
   type: AuthFormType;
@@ -39,7 +26,7 @@ interface AuthFormProps {
 
 export const AuthForm: React.FC<AuthFormProps> = ({ type, buttonText }) => {
   const schema = type === LOGIN ? loginFormSchema : registerFormSchema;
-  const [loading, setLoading] = useState(false);
+  const { toast } = useToast()
   const form = useForm<z.infer<typeof schema>>({
     resolver: zodResolver(schema),
     defaultValues: {
@@ -49,19 +36,60 @@ export const AuthForm: React.FC<AuthFormProps> = ({ type, buttonText }) => {
     },
   });
 
-  const loginUser = () => {
-    setLoading(true);
-    console.log("login user");
+  const { mutate: loginUser, isLoading: isLoginLoading } = useMutation(
+    (data: z.infer<typeof schema>) => {
+      const response = axios.post("/api/login", data);
+      return response;
+    },
+    {
+      onSuccess: (data) => {
+
+      },
+      onError: (error) => {
+
+      },
+    }
+  );
+
+  const {
+    mutate: registerUser,
+    isLoading: isRegisterLoading
+  } = useMutation(
+    (data: z.infer<typeof schema>) => {
+      const response = axios.post("/api/register", data);
+      console.log(response);
+      return response;
+    },
+    {
+      onSuccess: (data) => {
+        toast({
+          title: "User registered!",
+          description: "You can now login",
+        })
+      },
+      onError: (error) => {
+        toast({
+          variant: "destructive",
+          title: "User registered!",
+          description: "You can now login",
+        })
+      },
+    }
+  );
+
+  const isLoading = isLoginLoading || isRegisterLoading;
+
+  const handleFormSubmit = (data: z.infer<typeof schema>) => {
+    if (type === LOGIN) {
+      loginUser(data);
+    } else {
+      registerUser(data);
+    }
   };
-  const registerUser = () => {
-    setLoading(true);
-    console.log("register user");
-  };
-  const onSubmit = type === LOGIN ? loginUser : registerUser;
 
   return (
     <Form {...form}>
-      <form>
+      <form onSubmit={form.handleSubmit(handleFormSubmit)}>
         <FormFieldComponent
           control={form.control}
           name="emailAddress"
@@ -85,14 +113,9 @@ export const AuthForm: React.FC<AuthFormProps> = ({ type, buttonText }) => {
             type="password"
           />
         )}
-        <Button
-          disabled={loading}
-          className="w-full mt-6"
-          type="submit"
-          onClick={form.handleSubmit(onSubmit)}
-        >
-          {!loading && `${type}`}
-          {loading && (
+        <Button disabled={isLoading} className="w-full mt-6" type="submit">
+          {!isLoading && `${type}`}
+          {isLoading && (
             <div className="flex justify-center">
               <Loader2 className="mr-2 h-4 w-4 animate-spin" />
               Please wait

@@ -6,20 +6,22 @@ import { WithErrorHandling } from "@/lib/utils";
 export async function RegisterUser(request: Request) {
     const body = await request.json();
     const{
-        email,
+        emailAddress,
         password,
+        confirmPassword
     } = body;
+    console.log(body);
 
-    if (!email || !password) {
+    if (!emailAddress || !password) {
         return new NextResponse("Email and password are required", {status: 400});
     }
 
-    const name = email.split('@')[0];
+    const name = emailAddress.split('@')[0];
     const hashedPassword = await bcrypt.hash(password, 15);
 
     const user = await prisma.user.create({
         data: {
-            email,
+            email: emailAddress,
             name,
             hashedPassword,
         },
