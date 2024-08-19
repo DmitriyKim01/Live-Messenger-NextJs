@@ -16,30 +16,31 @@ interface FormFieldProps<T extends FieldValues> {
   label: string;
   placeholder?: string;
   type?: string;
-
 }
 
-export const FormFieldComponent = <T extends FieldValues>({ control, name, placeholder, type, label }: FormFieldProps<T>) => {
+export const FormFieldComponent = <T extends FieldValues>({
+  control,
+  name,
+  placeholder,
+  type,
+  label,
+}: FormFieldProps<T>) => {
   return (
     <FormField
-        control={control}
-        name={name}
-        render={({ field }) => {
-          return (
-            <FormItem>
-              <FormLabel>{label}</FormLabel>
-              <FormControl>
-                <Input
-                  placeholder={placeholder}
-                  type={type}
-                  {...field}
-                />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          );
-        }}
-      />
+      control={control}
+      name={name}
+      render={({ field }) => {
+        return (
+          <FormItem>
+            <FormLabel>{label}</FormLabel>
+            <FormControl>
+              <Input placeholder={placeholder} type={type} {...field} />
+            </FormControl>
+            <FormMessage />
+          </FormItem>
+        );
+      }}
+    />
   );
 };
 
