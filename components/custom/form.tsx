@@ -5,17 +5,9 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { AuthFormType, LOGIN, REGISTER } from "@/components/custom/tabs";
 import { Button } from "@/components/ui/button";
-import { SeparatorComponent } from "@/components/custom/separator";
-import { SocialForm } from "@/components/custom/social_form";
 import { Form } from "@/components/ui/form";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { useState } from "react";
+import { Loader2 } from "lucide-react";
 
 import { FormFieldComponent } from "@/components/custom/form_field";
 
@@ -47,7 +39,7 @@ interface AuthFormProps {
 
 export const AuthForm: React.FC<AuthFormProps> = ({ type, buttonText }) => {
   const schema = type === LOGIN ? loginFormSchema : registerFormSchema;
-
+  const [loading, setLoading] = useState(false);
   const form = useForm<z.infer<typeof schema>>({
     resolver: zodResolver(schema),
     defaultValues: {
@@ -58,9 +50,11 @@ export const AuthForm: React.FC<AuthFormProps> = ({ type, buttonText }) => {
   });
 
   const loginUser = () => {
+    setLoading(true);
     console.log("login user");
   };
   const registerUser = () => {
+    setLoading(true);
     console.log("register user");
   };
   const onSubmit = type === LOGIN ? loginUser : registerUser;
@@ -91,14 +85,21 @@ export const AuthForm: React.FC<AuthFormProps> = ({ type, buttonText }) => {
             type="password"
           />
         )}
+        <Button
+          disabled={loading}
+          className="w-full mt-6"
+          type="submit"
+          onClick={form.handleSubmit(onSubmit)}
+        >
+          {!loading && `${type}`}
+          {loading && (
+            <div className="flex justify-center">
+              <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+              Please wait
+            </div>
+          )}
+        </Button>
       </form>
-      <Button
-        className="w-full"
-        type="submit"
-        onClick={form.handleSubmit(onSubmit)}
-      >
-        {type}
-      </Button>
     </Form>
   );
 };
