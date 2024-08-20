@@ -3,7 +3,6 @@ import { Inter } from "next/font/google";
 import "@/public/globals.css";
 
 import { ThemeProvider } from "@/components/theme-provider";
-import { NavbarComponent } from "@/components/custom/navbar";
 import { Toaster } from "@/components/ui/toaster"
 import QueryProvider from "@/lib/query";
 import AuthContext from "@/lib/context/AuthContext";
@@ -31,7 +30,6 @@ export default function RootLayout({
         >
           <AuthContext>
           <QueryProvider>
-            <NavbarComponent />
             {children}
             <Toaster />
           </QueryProvider>

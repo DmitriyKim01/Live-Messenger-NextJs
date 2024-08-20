@@ -145,7 +145,7 @@ export const MobileSidebar = ({
               )}
             >
               <div
-                className="absolute right-10 top-10 z-50 text-neutral-800 dark:text-neutral-200"
+                className="absolute right-10 top-10 z-50 "
                 onClick={() => setOpen(!open)}
               >
                 <IconX />
@@ -181,8 +181,8 @@ export const SidebarLink = ({
     <Link
       href={href}
       className={clsx(
-        "flex items-center justify-start gap-2  group/sidebar p-2 text-primary  text-sm rounded",
-        active && "bg-primary text-secondary rounded",
+        "flex items-center justify-start gap-2  group/sidebar p-2  text-sm rounded  ",
+        active && "bg-primary text-primary-foreground rounded",
         className
       )}
       {...props}
@@ -223,7 +223,7 @@ export const SidebarLinkAvatar = ({
     <Link
       href={href}
       className={clsx(
-        "flex items-center justify-start gap-2  group/sidebar  mb-1 text-primary  text-sm rounded",
+        "flex items-center justify-start gap-2  group/sidebar  mb-1 text-secondary-foreground text-sm rounded",
         active && "bg-primary text-secondary rounded",
         className
       )}

@@ -1,7 +1,7 @@
 import prisma from "@/lib/prismadb";
 import getSession  from "@/app/actions/getSession";
 
-const getCurrentUser = async () => {
+export const getCurrentUser = async () => {
     try {
         const session = await getSession();
         if (!session?.user?.email) {
@@ -21,3 +21,5 @@ const getCurrentUser = async () => {
         return null;
     }
 }
+
+export default getCurrentUser;
