@@ -1,12 +1,14 @@
-import EmptyState from "@/components/custom/empty"
+import EmptyState from "@/components/custom/home_view/empty"
 import { SidebarComponent } from "@/components/custom/home_view/sidebar"
-import { Dashboard } from "@/components/custom/home_view/dashboard" 
+import { ChatViewComponent } from "@/components/custom/home_view/chat_view" 
+
+
 
 
 const UsersPage = () => {
   return (
     <SidebarComponent>
-      <Dashboard />
+      <ChatViewComponent />
     </SidebarComponent>
   )
 }

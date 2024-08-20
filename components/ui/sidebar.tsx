@@ -4,6 +4,10 @@ import Link, { LinkProps } from "next/link";
 import React, { useState, createContext, useContext } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { IconMenu2, IconX } from "@tabler/icons-react";
+import { IconType } from "react-icons";
+import clsx from "clsx";
+
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
 interface Links {
   label: string;
@@ -93,7 +97,7 @@ export const DesktopSidebar = ({
           className
         )}
         animate={{
-          width: animate ? (open ? "300px" : "60px") : "300px",
+          width: animate ? (open ? "300px" : "70px") : "300px",
         }}
         onMouseEnter={() => setOpen(true)}
         onMouseLeave={() => setOpen(false)}
@@ -156,34 +160,104 @@ export const MobileSidebar = ({
 };
 
 export const SidebarLink = ({
-  link,
+  href,
   className,
+  label,
+  onClick,
+  active,
+  icon: Icon,
   ...props
 }: {
-  link: Links;
+  href: string;
+  label: string;
+  active?: boolean;
+  onClick?: () => void;
   className?: string;
+  icon: IconType;
   props?: LinkProps;
 }) => {
   const { open, animate } = useSidebar();
   return (
     <Link
-      href={link.href}
-      className={cn(
-        "flex items-center justify-start gap-2  group/sidebar py-2",
+      href={href}
+      className={clsx(
+        "flex items-center justify-start gap-2  group/sidebar p-2 text-primary  text-sm rounded",
+        active && "bg-primary text-secondary rounded",
         className
       )}
       {...props}
     >
-      {link.icon}
+      <Icon className=" h-5 w-5 flex-shrink-0 rounded" />
+      <motion.span
+        animate={{
+          display: animate ? (open ? "inline-block" : "none") : "inline-block",
+          opacity: animate ? (open ? 1 : 0) : 1,
+        }}
+        className="group-hover/sidebar:translate-x-1 transition duration-150 whitespace-pre inline-block !p-0 !m-0"
+      >
+        {label}
+      </motion.span>
+    </Link>
+  );
+};
+
+export const SidebarLinkAvatar = ({
+  href,
+  className,
+  label,
+  onClick,
+  active,
+  avatar,
+  ...props
+}: {
+  href: string;
+  label: string;
+  active?: boolean;
+  onClick?: () => void;
+  className?: string;
+  avatar: string;
+  props?: LinkProps;
+}) => {
+  const { open, animate } = useSidebar();
+  return (
+    <Link
+      href={href}
+      className={clsx(
+        "flex items-center justify-start gap-2  group/sidebar  mb-1 text-primary  text-sm rounded",
+        active && "bg-primary text-secondary rounded",
+        className
+      )}
+      {...props}
+    >
+      <Avatar className=" h-9 w-9 flex-shrink-0 rounded-full"  >
+        <AvatarImage src={avatar} alt="Avatar icon" className="rounded-full" />
+        <AvatarFallback>Avatar icon</AvatarFallback>
+        <span
+          className="
+            absolute
+            block
+            rounded-full
+            bg-green-500
+            ring-2
+            ring-white
+            top-0
+            right-0
+            h-3
+            w-2
+            md:h-3
+            md:w-3
+          "
+        ></span>
+      </Avatar>
 
       <motion.span
         animate={{
           display: animate ? (open ? "inline-block" : "none") : "inline-block",
           opacity: animate ? (open ? 1 : 0) : 1,
         }}
-        className="text-neutral-700 dark:text-neutral-200 text-sm group-hover/sidebar:translate-x-1 transition duration-150 whitespace-pre inline-block !p-0 !m-0"
+        className="group-hover/sidebar:translate-x-1 transition duration-150 whitespace-pre inline-block ml-2"
       >
-        {link.label}
+        {label}
       </motion.span>
     </Link>
   );
