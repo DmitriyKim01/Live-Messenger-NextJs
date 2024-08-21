@@ -23,7 +23,6 @@ const UserBox: React.FC<UserBoxProps> = ({ user }) => {
 
   const handleClick = useCallback(() => {
     setIsLoading(true);
-    console.log("test")
     axios.post('/api/conversations', {
       userId: user.id
     })
