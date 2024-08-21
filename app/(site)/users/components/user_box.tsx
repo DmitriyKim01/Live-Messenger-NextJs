@@ -1,42 +1,44 @@
 "use client";
-import { User } from '@prisma/client'
-import { useRouter } from 'next/navigation';
-import { useCallback } from 'react';
-import { useMutation } from 'react-query';
-import axios from 'axios';
-import { toast } from '@/components/ui/use-toast';
-import { Avatar, AvatarFallback, AvatarImage, AvatarStatus } from '@/components/ui/avatar';
+import { User } from "@prisma/client";
+import { useRouter } from "next/navigation";
+import { useCallback } from "react";
+import { useMutation } from "react-query";
+import axios from "axios";
+import { toast } from "@/components/ui/use-toast";
+import {useState} from "react";
+import {
+  Avatar,
+  AvatarFallback,
+  AvatarImage,
+  AvatarStatus,
+} from "@/components/ui/avatar";
 
 interface UserBoxProps {
   user: User;
 }
 
-const UserBox: React.FC<UserBoxProps> = ({user}) => {
+const UserBox: React.FC<UserBoxProps> = ({ user }) => {
   const router = useRouter();
+  const [isLoading, setIsLoading] = useState(false);
 
-  const {mutate: createUserConversation, isLoading} = useMutation(async () => {
+  const handleClick = useCallback(() => {
+    setIsLoading(true);
+    console.log("test")
     axios.post('/api/conversations', {
       userId: user.id
     })
-  },
-{
-  onSuccess: (data: any) => {
-    router.push(`/conversations/${data.data.id}`)
-  },
-  onError: (error) => {
-    console.log(error);
-    toast({
-      variant: 'destructive',
-      title: 'Failed to create conversation',
-      duration: 3000,
-      description: 'Something went wrong, please try again'
+    .then((data) => {
+      router.push(`/conversations/${data.data.id}`);
+    })
+    .finally(() => {
+      setIsLoading(false);
     });
-  }
-});
+  }, [user, router]);
 
   return (
-    <div onClick={() => {createUserConversation}}
-      className='
+    <div
+      onClick={handleClick}
+      className="
         w-full
         relative
         flex
@@ -50,15 +52,27 @@ const UserBox: React.FC<UserBoxProps> = ({user}) => {
         rounded-lg
         transition
         cursor-pointer
-      '
+      "
     >
-      <Avatar className=" h-9 w-9 flex-shrink-0 rounded-full bg-primary"  >
-        <AvatarImage src={user.image as string} alt="AV" className="rounded-full" />
+      <Avatar className=" h-9 w-9 flex-shrink-0 rounded-full bg-primary">
+        <AvatarImage
+          src={user.image as string}
+          alt="AV"
+          className="rounded-full"
+        />
         <AvatarFallback>AV</AvatarFallback>
-        <AvatarStatus/>
+        <AvatarStatus />
       </Avatar>
+      <div className="min-w-0 flex-1">
+        <div className="focus:outline-none">
+          <div className="flex flex-col justify-between items-between mb-1">
+            <p className="text-sm font-medium leading-none">{user.name}</p>
+           
+          </div>
+        </div>
+      </div>
     </div>
-  )
-}
+  );
+};
 
-export default UserBox
+export default UserBox;
