@@ -1,11 +1,18 @@
-import EmptyState from "@/components/custom/home_view/empty"
-import { SidebarComponent } from "@/components/custom/home_view/sidebar/sidebar"
-import { UsersView } from "@/components/custom/home_view/users/users" 
 
-const UsersPage = () => {
+import EmptyState from "@/components/custom/sidebar/empty";
+import Aside from "@/app/(site)/users/components/aside";
+import getUsers from "@/app/actions/getUsers";
+import getCurrentUser from "@/app/actions/getCurrentUser";
+
+export default async function UsersPage () {
+  const users = await getUsers();
+  const currentUser = await getCurrentUser();
   return (
-      <UsersView />
+    <section className=" p-2 md:p-5  max-md:rounded-sm border border-neutral-200 dark:border-neutral-700 bg-background flex  gap-2 flex-1 w-full h-full">
+    <Aside users={users}/>
+    <section className="h-full flex-1 border rounded-lg bg-card md:flex hidden justify-center items-center">
+      <EmptyState />
+    </section>
+  </section>
   )
 }
-
-export default UsersPage

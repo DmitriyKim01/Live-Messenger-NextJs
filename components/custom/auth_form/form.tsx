@@ -78,20 +78,32 @@ export const AuthForm: React.FC<AuthFormProps> = ({ type }) => {
   );
 
   const { mutate: registerUser, isLoading: isRegisterLoading } = useMutation(
-    (data: z.infer<typeof schema>) => {
-      const response = axios.post("/api/register", data);
-      console.log(response);
-      return response;
+    async (data: z.infer<typeof schema>) => {
+      const response = await axios.post("/api/register", data);
+      return response.data; // Ensure you return the response data
     },
     {
-      onSuccess: (data) => {
-        signIn("credentials", {data});
-        toast({
-          title: "User registered!",
-          duration: 3000,
-          description: "You are now logged in",
+      onSuccess: async (data: any, credentials: z.infer<typeof schema>) => {
+        const result = await signIn("credentials", {
+          email: data.email,
+          password: credentials.password
         });
-        router.push("/users");
+
+        if (result?.error) {
+          toast({
+            variant: "destructive",
+            title: "Oops something went wrong!",
+            duration: 3000,
+            description: result.error,
+          });
+        } else {
+          toast({
+            title: "User registered!",
+            duration: 3000,
+            description: "You are now logged in",
+          });
+          router.push("/users");
+        }
       },
       onError: (error) => {
         console.log(error);

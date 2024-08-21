@@ -1,22 +1,24 @@
 "use client";
 import React, { useEffect, useState } from "react";
 import { Sidebar, SidebarBody, SidebarLink, SidebarLinkAvatar} from "@/components/ui/sidebar";
-import Link from "next/link";
-import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { useRoutes } from "@/app/hooks/useRoutes";
-import { useSession } from "next-auth/react";
-import { useTheme } from "next-themes";
-import { set } from "zod";
-import { Logo, LogoIcon } from "@/components/custom/home_view/sidebar/logo";
 
-export const SidebarComponent = ({
-  children,
-}: {
+import { useTheme } from "next-themes";
+import { Logo, LogoIcon } from "@/components/custom/sidebar/logo";
+import { User } from "@prisma/client";
+
+interface SidebarProps {
   children: React.ReactNode;
+  currentUser: User;
+}
+
+export const SidebarComponent: React.FC<SidebarProps> = ({
+  children,
+  currentUser
 }) => {
   const routes = useRoutes();
-  const { data: session } = useSession();
+
 
   const [open, setOpen] = useState(false);
   const {setTheme} = useTheme();
@@ -26,9 +28,9 @@ export const SidebarComponent = ({
   }, []);
 
   return (
-    <main
+    <nav
       className={cn(
-        " flex flex-col md:flex-row bg-gray-100 dark:bg-neutral-800 w-full flex-1  mx-auto border border-neutral-200 dark:border-neutral-700 overflow-hidden",
+        " flex flex-col md:flex-row bg-background w-full flex-1  mx-auto border border-neutral-200 dark:border-neutral-700 overflow-hidden",
         "h-full" // for your use case, use `h-screen` instead of `h-[60vh]`
       )}
     >
@@ -58,16 +60,16 @@ export const SidebarComponent = ({
           </div>
           <div>
             <SidebarLinkAvatar
-              avatar={session?.user?.image as string}
+              avatar={currentUser.image as string}
               href="#"
-              label="Dmitriy Kim"
+              label={currentUser.name as string}
               className="h-7 w-7 flex-shrink-0 rounded-full"
             />
           </div>
         </SidebarBody>
       </Sidebar>
       {children}
-    </main>
+    </nav>
   );
 };
 

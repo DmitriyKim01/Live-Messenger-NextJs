@@ -47,4 +47,23 @@ const AvatarFallback = React.forwardRef<
 ))
 AvatarFallback.displayName = AvatarPrimitive.Fallback.displayName
 
-export { Avatar, AvatarImage, AvatarFallback }
+export const AvatarStatus = () =>{
+  return (<span
+    className="
+      absolute
+      block
+      rounded-full
+      bg-green-500
+      ring-2
+      ring-secondary-foreground
+      top-0
+      right-0
+      h-3
+      w-2
+      md:h-3
+      md:w-3
+    "
+  ></span>)
+}
+
+export { Avatar, AvatarImage, AvatarFallback}

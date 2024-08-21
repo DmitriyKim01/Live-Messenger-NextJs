@@ -7,7 +7,7 @@ import { IconMenu2, IconX } from "@tabler/icons-react";
 import { IconType } from "react-icons";
 import clsx from "clsx";
 
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Avatar, AvatarFallback, AvatarImage, AvatarStatus } from "@/components/ui/avatar";
 
 interface Links {
   label: string;
@@ -93,7 +93,7 @@ export const DesktopSidebar = ({
     <>
       <motion.div
         className={cn(
-          "h-full px-4 py-4 hidden  md:flex md:flex-col bg-neutral-100 dark:bg-neutral-800 w-[300px] flex-shrink-0",
+          "h-full px-4 py-4 hidden   md:flex md:flex-col bg-card w-[300px] flex-shrink-0 ",
           className
         )}
         animate={{
@@ -119,7 +119,7 @@ export const MobileSidebar = ({
     <>
       <div
         className={cn(
-          "h-10 px-4 py-4 flex flex-row md:hidden  items-center justify-between bg-neutral-100 dark:bg-neutral-800 w-full"
+          "h-10 px-4 py-4  flex flex-row md:hidden  items-center justify-between bg-background w-full"
         )}
         {...props}
       >
@@ -140,12 +140,12 @@ export const MobileSidebar = ({
                 ease: "easeInOut",
               }}
               className={cn(
-                "fixed h-full w-full inset-0 bg-white dark:bg-neutral-900 p-10 z-[100] flex flex-col justify-between",
+                "fixed h-full bg-card  w-full inset-0  p-10 z-[100] flex flex-col justify-between",
                 className
               )}
             >
               <div
-                className="absolute right-10 top-10 z-50 "
+                className=" absolute right-10 top-10 z-50 "
                 onClick={() => setOpen(!open)}
               >
                 <IconX />
@@ -181,7 +181,7 @@ export const SidebarLink = ({
     <Link
       href={href}
       className={clsx(
-        "flex items-center justify-start gap-2  group/sidebar p-2  text-sm rounded  ",
+        "flex items-center justify-start gap-2  group/sidebar p-2  text-sm rounded hover:border-primary border hover:bg-accent hover:text-secondary-foreground",
         active && "bg-primary text-primary-foreground rounded",
         className
       )}
@@ -224,30 +224,15 @@ export const SidebarLinkAvatar = ({
       href={href}
       className={clsx(
         "flex items-center justify-start gap-2  group/sidebar  mb-1 text-secondary-foreground text-sm rounded",
-        active && "bg-primary text-secondary rounded",
+        active && " text-secondary rounded border-primary",
         className
       )}
       {...props}
     >
-      <Avatar className=" h-9 w-9 flex-shrink-0 rounded-full"  >
-        <AvatarImage src={avatar} alt="Avatar icon" className="rounded-full" />
-        <AvatarFallback>Avatar icon</AvatarFallback>
-        <span
-          className="
-            absolute
-            block
-            rounded-full
-            bg-green-500
-            ring-2
-            ring-white
-            top-0
-            right-0
-            h-3
-            w-2
-            md:h-3
-            md:w-3
-          "
-        ></span>
+      <Avatar className=" h-9 w-9 flex-shrink-0 rounded-full border-primary"  >
+        <AvatarImage src={avatar} alt="AV" className="rounded-full" />
+        <AvatarFallback>AV</AvatarFallback>
+        <AvatarStatus/>
       </Avatar>
 
       <motion.span

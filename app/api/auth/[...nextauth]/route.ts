@@ -28,6 +28,7 @@ export const authOptions: AuthOptions = {
         if (!credentials?.email || !credentials?.password) {
           throw new Error("Email and password are required");
         }
+
         const user = await prisma.user.findFirst({
           where: { email: credentials.email },
         });
