@@ -2,10 +2,10 @@
 import React, { useEffect, useState } from "react";
 import { Sidebar, SidebarBody, SidebarLink, SidebarLinkAvatar} from "@/components/ui/sidebar";
 import { cn } from "@/lib/utils";
-import { useRoutes } from "@/app/hooks/useRoutes";
+import { useRoutes } from "@/app/(site)/hooks/useRoutes";
 
 import { useTheme } from "next-themes";
-import { Logo, LogoIcon } from "@/components/custom/sidebar/logo";
+import { Logo, LogoIcon } from "@/components/custom/logo";
 import { User } from "@prisma/client";
 
 interface SidebarProps {

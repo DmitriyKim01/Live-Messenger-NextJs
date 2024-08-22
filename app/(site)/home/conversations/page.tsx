@@ -1,8 +1,8 @@
 import clsx from "clsx";
-import useConversation from "@/app/hooks/useConversation";
-import EmptyState from "@/components/custom/sidebar/empty";
+import useConversation from "@/app/(site)/hooks/useConversation";
+import EmptyState from "@/components/custom/empty";
 import Aside from "@/app/(site)/home/conversations/components/aside";
-import getConversations from "@/app/actions/getConversations";
+import getConversations from "@/app/api/actions/getConversations";
 
 
 export  async function Chats () {

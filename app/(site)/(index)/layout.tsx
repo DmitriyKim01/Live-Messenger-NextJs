@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "@/public/globals.css";
 
-import { ThemeProvider } from "@/components/theme-provider";
+import { ThemeProvider } from "@/lib/context/ThemeContext";
 import { Toaster } from "@/components/ui/toaster"
-import QueryProvider from "@/lib/query";
+import QueryProvider from "@/lib/context/QueryContext";
 import AuthContext from "@/lib/context/AuthContext";
 
 const inter = Inter({ subsets: ["latin"] });

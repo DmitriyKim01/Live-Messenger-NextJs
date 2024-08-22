@@ -4,7 +4,7 @@ import { User } from "@prisma/client";
 import { Conversation } from "@prisma/client";
 import UserBox from "./conversation_box";
 import { Separator } from "@/components/ui/separator";
-import useConversation from "@/app/hooks/useConversation";
+import useConversation from "@/app/(site)/hooks/useConversation";
 import clsx from "clsx";
 import { FullConversationType } from "@/lib/types";
 import { useState } from "react";

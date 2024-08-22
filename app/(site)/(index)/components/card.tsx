@@ -1,5 +1,5 @@
 import { AuthForm } from "@/app/(site)/(index)/components/form"
-import { SeparatorComponent } from "@/components/custom/auth_form/separator";
+import { SeparatorComponent } from "@/components/custom/separator";
 import { SocialForm } from "@/app/(site)/(index)/components/social_form";
 import { AuthFormType } from "@/app/(site)/(index)/components/tabs";
 

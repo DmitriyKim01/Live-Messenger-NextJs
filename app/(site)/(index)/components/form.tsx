@@ -13,7 +13,7 @@ import { toast } from "@/components/ui/use-toast";
 import {
   loginFormSchema,
   registerFormSchema,
-} from "@/lib/forms_schema/schemas";
+} from "@/lib/types/schemas";
 
 import { FormFieldComponent } from "@/app/(site)/(index)/components/form_field";
 import { useQuery, useQueryClient, useMutation } from "react-query";

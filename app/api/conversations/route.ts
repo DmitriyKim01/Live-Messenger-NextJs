@@ -1,6 +1,6 @@
-import getCurrentUser from "@/app/actions/getCurrentUser";
+import getCurrentUser from "@/app/api/actions/getCurrentUser";
 import { NextResponse } from "next/server";
-import prisma from "@/lib/prismadb";
+import prisma from "@/prisma/prismadb";
 import { WithErrorHandling } from "@/lib/utils";
 
 export async function AddConversation(request: Request) {

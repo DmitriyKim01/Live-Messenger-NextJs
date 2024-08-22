@@ -1,8 +1,8 @@
 
-import EmptyState from "@/components/custom/sidebar/empty";
+import EmptyState from "@/components/custom/empty";
 import Aside from "@/app/(site)/home/users/components/aside";
-import getUsers from "@/app/actions/getUsers";
-import getCurrentUser from "@/app/actions/getCurrentUser";
+import getUsers from "@/app/api/actions/getUsers";
+import getCurrentUser from "@/app/api/actions/getCurrentUser";
 
 export default async function UsersPage () {
   const users = await getUsers();

@@ -1,5 +1,5 @@
 import bcrypt from "bcrypt";
-import prisma from "@/lib/prismadb";
+import prisma from "@/prisma/prismadb";
 import { NextResponse } from "next/server";
 import { WithErrorHandling } from "@/lib/utils";
 

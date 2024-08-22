@@ -1,4 +1,4 @@
-import prisma from "@/lib/prismadb";
+import prisma from "@/prisma/prismadb";
 import getCurrentUser from "./getCurrentUser";
 
 

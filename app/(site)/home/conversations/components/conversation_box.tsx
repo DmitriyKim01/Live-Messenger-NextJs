@@ -16,7 +16,7 @@ import {
   AvatarStatus,
 } from "@/components/ui/avatar";
 import { FullConversationType } from "@/lib/types";
-import useOtherUser from "@/app/hooks/useOtherUser";
+import useOtherUser from "@/app/(site)/hooks/useOtherUser";
 
 interface ConversationBoxProps {
   conversation: FullConversationType;

@@ -1,5 +1,5 @@
-import prisma from "@/lib/prismadb";
-import getSession  from "@/app/actions/getSession";
+import prisma from "@/prisma/prismadb";
+import getSession  from "@/app/api/actions/getSession";
 
 export const getCurrentUser = async () => {
     
