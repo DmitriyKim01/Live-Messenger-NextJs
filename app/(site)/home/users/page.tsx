@@ -1,6 +1,6 @@
 
 import EmptyState from "@/components/custom/sidebar/empty";
-import Aside from "@/app/(site)/users/components/aside";
+import Aside from "@/app/(site)/home/users/components/aside";
 import getUsers from "@/app/actions/getUsers";
 import getCurrentUser from "@/app/actions/getCurrentUser";
 

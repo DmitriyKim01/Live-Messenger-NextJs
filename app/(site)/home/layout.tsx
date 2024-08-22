@@ -6,7 +6,7 @@ import { ThemeProvider } from "@/components/theme-provider";
 import { Toaster } from "@/components/ui/toaster";
 import QueryProvider from "@/lib/query";
 import AuthContext from "@/lib/context/AuthContext";
-import SidebarComponent from "@/components/custom/sidebar/sidebar";
+import SidebarComponent from "@/app/(site)/home/sidebar";
 import getUsers from "@/app/actions/getUsers";
 import getCurrentUser from "@/app/actions/getCurrentUser";
 

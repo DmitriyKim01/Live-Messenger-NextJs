@@ -1,5 +1,5 @@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { CardComponent } from "@/components/custom/auth_form/card";
+import { CardComponent } from "@/app/(site)/(index)/components/card";
 
 export type AuthFormType = "Login" | "Register";
 export const LOGIN: AuthFormType = "Login";

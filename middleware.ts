@@ -8,6 +8,6 @@ export default withAuth({
 
 export const config = {
     matcher: [
-        "/users/:path*"
+        "/home/:path*"
     ]
 }

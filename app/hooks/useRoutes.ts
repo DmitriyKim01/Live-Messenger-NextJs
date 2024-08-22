@@ -12,15 +12,15 @@ export const useRoutes = () => {
     () => [
       {
         label: "Chat",
-        href: "/conversations",
+        href: "/home/conversations",
         icon: HiChat,
-        active: pathname === "/conversations" || !!conversationId,
+        active: pathname === "/home/conversations" || !!conversationId,
       },
       {
         label: "Users",
-        href: "/users",
+        href: "/home/users",
         icon: HiUsers,
-        active: pathname === "/users",
+        active: pathname === "/home/users",
       },
       {
         label: "Sign Out",

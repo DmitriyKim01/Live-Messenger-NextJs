@@ -1,7 +1,7 @@
 import clsx from "clsx";
 import useConversation from "@/app/hooks/useConversation";
 import EmptyState from "@/components/custom/sidebar/empty";
-import Aside from "@/app/(site)/conversations/components/aside";
+import Aside from "@/app/(site)/home/conversations/components/aside";
 import getConversations from "@/app/actions/getConversations";
 
 
