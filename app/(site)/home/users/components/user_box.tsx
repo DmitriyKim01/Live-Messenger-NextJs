@@ -27,7 +27,7 @@ const UserBox: React.FC<UserBoxProps> = ({ user }) => {
       userId: user.id
     })
     .then((data) => {
-      router.push(`/conversations/${data.data.id}`);
+      router.push(`/home/conversations/${data.data.id}`);
     })
     .finally(() => {
       setIsLoading(false);

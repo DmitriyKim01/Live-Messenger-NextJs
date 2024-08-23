@@ -10,7 +10,6 @@ export async function RegisterUser(request: Request) {
         password,
         confirmPassword
     } = body;
-    console.log(body);
 
     if (!emailAddress || !password) {
         return new NextResponse("Email and password are required", {status: 400});

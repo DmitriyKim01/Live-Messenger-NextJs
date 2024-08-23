@@ -2,7 +2,7 @@
 
 import { User } from "@prisma/client";
 import { Conversation } from "@prisma/client";
-import UserBox from "./conversation_box";
+import UserBox from "../../app/(site)/home/conversations/components/conversation_box";
 import { Separator } from "@/components/ui/separator";
 import useConversation from "@/app/(site)/hooks/useConversation";
 import clsx from "clsx";
@@ -10,7 +10,7 @@ import { FullConversationType } from "@/lib/types";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { MdOutlineGroupAdd } from "react-icons/md";
-import ConversationBox from "./conversation_box";
+import ConversationBox from "../../app/(site)/home/conversations/components/conversation_box";
 
 interface UserListProps {
   initialConversations: FullConversationType[];
@@ -24,9 +24,10 @@ const AsideComponent: React.FC<UserListProps> = ({ initialConversations }) => {
   return (
     <aside
       className={clsx(
-        "h-full p-4 lg:w-80 md:w-60 w-full rounded-lg  bg-card border block left-0",
+        "h-full p-4  md:w-80 w-full rounded-lg  bg-card border block left-0",
 
-        isOpen ? "hidden" : "block w-full left-0"
+        isOpen && conversationId !== "" ? "md:block w-full left-0 hidden " : "block w-full left-0",
+        isOpen ? "hidden " : "block w-full left-0"
       )}
     >
       <div className="flex flex-col gap-2">

@@ -17,6 +17,7 @@ import {
 } from "@/components/ui/avatar";
 import { FullConversationType } from "@/lib/types";
 import useOtherUser from "@/app/(site)/hooks/useOtherUser";
+import { Card } from "@/components/ui/card";
 
 interface ConversationBoxProps {
   conversation: FullConversationType;
@@ -34,7 +35,7 @@ const ConversationBox: React.FC<ConversationBoxProps> = ({
 
   const handleClick = useCallback(() => {
     setIsLoading(true);
-    router.push(`/conversations/${conversation.id}`);
+    router.push(`/home/conversations/${conversation.id}`);
   }, [conversation.id, router]);
 
   const lastMessage = useMemo(() => {
@@ -71,24 +72,27 @@ const ConversationBox: React.FC<ConversationBoxProps> = ({
   }, [lastMessage]);
 
   return (
-    <div
-      onClick={handleClick}
-      className={clsx(` w-full
-        relative
-        flex
-        items-center
-        space-x-3
-        bg-muted
-        border
-        hover:border-primary
-        p-3
-        hover:bg-accent
-        rounded-lg
-        transition
-        cursor-pointer`,
-        selected ? "bg-primary" : "bg-muted"
+    <div className="flex h-full" >
+      {selected && (
+        <Card className="w-[7px]  flex-5 bg-primary mr-1"></Card>
       )}
-    >
+      <div
+        onClick={handleClick}
+        className={clsx(` flex-1
+          relative
+          flex
+          items-center
+          space-x-3
+          bg-muted
+          border
+          hover:border-primary
+          p-3
+          hover:bg-accent
+          rounded-lg
+          transition
+          cursor-pointer
+        `)}
+      >
       <Avatar className=" h-9 w-9 flex-shrink-0 rounded-full bg-primary">
         <AvatarImage src={otherUser.image as string} alt="AV" className="rounded-full" />
         <AvatarFallback>AV</AvatarFallback>
@@ -109,6 +113,7 @@ const ConversationBox: React.FC<ConversationBoxProps> = ({
           </p>
         </div>
       </div>
+    </div>
     </div>
   );
 };
