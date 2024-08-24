@@ -1,9 +1,10 @@
-import { use, useMemo } from "react";
+import { useMemo } from "react";
 import { usePathname } from "next/navigation";
-import { HiChat, HiSun, HiMoon } from "react-icons/hi";
+import { HiChat } from "react-icons/hi";
 import { HiArrowLeftOnRectangle, HiUsers } from "react-icons/hi2";
 import { signOut } from "next-auth/react";
 import { useConversation } from "./useConversation";
+import { IoSettingsOutline } from "react-icons/io5";
 
 export const useRoutes = () => {
   const pathname = usePathname();
@@ -23,6 +24,12 @@ export const useRoutes = () => {
         active: pathname === "/home/users",
       },
       {
+        label: "Settings",
+        href: "home/settings",
+        icon: IoSettingsOutline,
+        active: pathname === "/home/settings",
+      },
+      {
         label: "Sign Out",
         href: "#",
         onClick: () => signOut(),
@@ -33,6 +40,6 @@ export const useRoutes = () => {
   );
 
   return routes;
-}
+};
 
 export default useRoutes;

@@ -1,22 +1,11 @@
 "use client";
 
 import {
-  Control,
   FieldValues,
-  ControllerRenderProps,
   UseFormRegister,
   FieldErrors,
 } from "react-hook-form";
-import {
-  Form,
-  FormField,
-  FormItem,
-  FormLabel,
-  FormControl,
-  FormDescription,
-  FormMessage,
-} from "@/components/ui/form";
-import { Input } from "@/components/ui/input";
+
 
 interface FormFieldProps {
   id: string;
@@ -56,7 +45,12 @@ const MessageInput: React.FC<FormFieldProps> = ({
         w-full
         rounded-lg
         focus:outline-none
-        text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none   disabled:cursor-not-allowed disabled:opacity-50
+        text-sm 
+        ring-offset-background 
+        placeholder:text-muted-foreground 
+        focus-visible:outline-none   
+        disabled:cursor-not-allowed 
+        disabled:opacity-50
         border
         "
       />

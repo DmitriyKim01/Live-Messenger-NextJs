@@ -1,8 +1,7 @@
 import EmptyState from "@/components/custom/empty";
 import AsideComponent from "@/app/(site)/home/users/components/aside";
 import getUsers from "@/app/api/actions/getUsers";
-import getCurrentUser from "@/app/api/actions/getCurrentUser";
-import { BodyCustom } from "@/components/custom/body";
+import { BodyCustom } from "@/app/(site)/home/components/body";
 
 export default async function UsersPage() {
   const users = await getUsers();

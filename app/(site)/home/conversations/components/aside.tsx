@@ -1,8 +1,5 @@
 "use client";
 
-import { User } from "@prisma/client";
-import { Conversation } from "@prisma/client";
-import UserBox from "../../app/(site)/home/conversations/components/conversation_box";
 import { Separator } from "@/components/ui/separator";
 import useConversation from "@/app/(site)/hooks/useConversation";
 import clsx from "clsx";
@@ -10,14 +7,16 @@ import { FullConversationType } from "@/lib/types";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { MdOutlineGroupAdd } from "react-icons/md";
-import ConversationBox from "../../app/(site)/home/conversations/components/conversation_box";
+import ConversationBox from "./conversation_box";
 
 interface UserListProps {
-  initialConversations: FullConversationType[];
+  // initialConversations: FullConversationType[];
+  list: FullConversationType[];
+  type: string;
 }
 
-const AsideComponent: React.FC<UserListProps> = ({ initialConversations }) => {
-  const [items, setItems] = useState(initialConversations);
+const AsideComponent: React.FC<UserListProps> = ({ list, type }) => {
+  const [items, setItems] = useState(list);
   const router = useRouter();
 
   const { conversationId, isOpen } = useConversation();
@@ -44,7 +43,7 @@ const AsideComponent: React.FC<UserListProps> = ({ initialConversations }) => {
           </div>
           <Separator orientation="horizontal" className="my-5 bg-primary" />
         </div>
-        {items.map((conversation) => (
+        {type === "conversations"  && items.map((conversation) => (
           <ConversationBox
             key={conversation.id}
             conversation={conversation}

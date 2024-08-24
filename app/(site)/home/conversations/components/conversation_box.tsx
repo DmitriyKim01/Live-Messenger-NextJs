@@ -1,8 +1,6 @@
 "use client";
-import { Conversation, Message, User } from "@prisma/client";
 import { useRouter } from "next/navigation";
 import { useCallback, useMemo } from "react";
-import axios from "axios";
 import { useSession } from "next-auth/react";
 import { useState } from "react";
 import clsx from "clsx";

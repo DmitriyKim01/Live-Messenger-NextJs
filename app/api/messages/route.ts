@@ -1,9 +1,7 @@
-import bcrypt from "bcrypt";
 import { NextResponse } from "next/server";
 import { WithErrorHandling } from "@/lib/utils";
 import getCurrentUser from "../actions/getCurrentUser";
 import prisma from "@/prisma/prismadb";
-import { send } from "process";
 
 export async function SaveMessage(request: Request) {
   const currentUser = await getCurrentUser();

@@ -1,15 +1,9 @@
 "use client";
 
 import useConversation from "@/app/(site)/hooks/useConversation";
-import { sendMessageFormSchema } from "@/lib/types/schemas";
-import * as z from "zod";
 import { FieldValues, SubmitHandler, useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
 import axios from "axios";
-import { useMutation } from "react-query";
-import { on } from "events";
 import { IoIosImages } from "react-icons/io";
-import { Form } from "@/components/ui/form";
 import MessageInput from "./message_input";
 import { Button } from "@/components/ui/button";
 import { HiPaperAirplane } from "react-icons/hi";
@@ -35,19 +29,7 @@ const FormComponent = () => {
   };
 
   return (
-    <section
-      className="
-    p-2
-
-    flex
-    items-center
-    gap-2
-    lg:gap-4
-    w-full
-    rounded-lg
-   
-  "
-    >
+    <section className="p-2 flex items-center gap-2 lg:gap-4 w-full rounded-lg">
       <div
         onClick={() =>
           toast({
@@ -78,13 +60,7 @@ const FormComponent = () => {
         />
         <Button
           type="submit"
-          className="
-      rounded-lg
-      p-2
-      cursor-pointer
-      transition
-    "
-        >
+          className="rounded-lg p-2 cursor-pointer transition">
           <HiPaperAirplane size={24} className="h-full w-auto" />
         </Button>
       </form>

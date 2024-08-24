@@ -20,7 +20,3 @@ export const registerFormSchema = z
       path: ["confirmPassword"],
     }
   );
-
-export const sendMessageFormSchema = z.object({
-  message: z.string().min(1).max(1000),
-});

@@ -1,5 +1,3 @@
-"use client";
-
 import { User } from '@prisma/client'
 import UserBox from './user_box';
 import { Separator } from '@/components/ui/separator';
@@ -9,7 +7,6 @@ interface UserListProps {
 }
 
 const AsideComponent: React.FC<UserListProps> = ({users}) => {
- 
   return (
     <aside className="
     h-full 

@@ -1,10 +1,9 @@
 "use client";
+
 import { User } from "@prisma/client";
 import { useRouter } from "next/navigation";
 import { useCallback } from "react";
-import { useMutation } from "react-query";
 import axios from "axios";
-import { toast } from "@/components/ui/use-toast";
 import {useState} from "react";
 import {
   Avatar,

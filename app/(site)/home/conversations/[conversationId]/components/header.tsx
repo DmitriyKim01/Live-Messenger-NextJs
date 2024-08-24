@@ -71,12 +71,7 @@ const Header: React.FC<HeaderProps> = ({ conversation }) => {
         <div className="flex flex-col">
           <div>{conversation.name || otherUser.name}</div>
           <div
-            className="
-                        text-sm
-                        font-light
-                        text-muted-foreground
-                      "
-          >
+            className="text-sm font-light text-muted-foreground">
             {statusText}
           </div>
         </div>
@@ -85,13 +80,7 @@ const Header: React.FC<HeaderProps> = ({ conversation }) => {
       <HiEllipsisHorizontal
         size={24}
         onClick={() => {}}
-        className="
-        text-secondary-foreground
-        cursor-pointer
-        hover:text-accent-foreground
-        transition
-      "
-      />
+        className="text-secondary-foreground cursor-pointer hover:text-accent-foreground transition"/>
     </section>
   );
 };

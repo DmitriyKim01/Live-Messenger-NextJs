@@ -16,8 +16,8 @@ import {
 } from "@/lib/types/schemas";
 
 import { FormFieldComponent } from "@/app/(site)/(index)/components/form_field";
-import { useQuery, useQueryClient, useMutation } from "react-query";
-import { signIn, SignInResponse, useSession } from "next-auth/react";
+import { useMutation } from "react-query";
+import { signIn,  useSession } from "next-auth/react";
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 

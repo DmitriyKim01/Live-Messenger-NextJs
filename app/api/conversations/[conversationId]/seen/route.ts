@@ -1,7 +1,6 @@
 import getCurrentUser from "@/app/api/actions/getCurrentUser";
 import { NextResponse } from "next/server";
 import prisma from "@/prisma/prismadb";
-import { WithErrorHandling } from "@/lib/utils";
 
 interface IParams {
   conversationId: string;

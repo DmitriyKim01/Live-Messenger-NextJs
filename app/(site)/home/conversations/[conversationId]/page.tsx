@@ -1,12 +1,12 @@
 import getConversation from "@/app/api/actions/getConversationById";
-import AsideComponent from "@/components/custom/aside";
+import AsideComponent from "@/app/(site)/home/conversations/components/aside";
 import getMessages from "@/app/api/actions/getMessages";
 import EmptyState from "@/components/custom/empty";
 import getConversations from "@/app/api/actions/getConversations";
 import Header from "./components/header";
 import Body from "./components/body";
 import FormComponent from "./components/form";
-import { BodyCustom } from "@/components/custom/body";
+import { BodyCustom } from "@/app/(site)/home/components/body";
 
 interface IParams {
   conversationId: string;
@@ -20,7 +20,7 @@ const ConversationId = async ({ params }: { params: IParams }) => {
   if (!conversation) {
     return (
       <BodyCustom>
-        <AsideComponent initialConversations={conversations} />
+        <AsideComponent list={conversations} type="conversations" />
         <section className="h-full flex-1 border rounded-lg bg-card md:flex hidden justify-center items-center">
           <EmptyState />
         </section>
@@ -29,7 +29,7 @@ const ConversationId = async ({ params }: { params: IParams }) => {
   }
   return (
     <BodyCustom>
-      <AsideComponent initialConversations={conversations} />
+      <AsideComponent list={conversations}  type="conversations" />
       <section
         className="h-full
                   flex-1 
