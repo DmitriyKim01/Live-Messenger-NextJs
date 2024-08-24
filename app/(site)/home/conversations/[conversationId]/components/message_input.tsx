@@ -35,13 +35,17 @@ const MessageInput: React.FC<FormFieldProps> = ({
   required,
   register,
   errors,
-  type
+  type,
 }) => {
   return (
     <div className="relative w-full h-full flex items-center ">
-      <input type={type} id={id} autoComplete={id} {...register(id,{required})} 
-      placeholder={placeholder}
-      className="
+      <input
+        type={type}
+        id={id}
+        autoComplete={id}
+        {...register(id, { required })}
+        placeholder={placeholder}
+        className="
         text-black
         font-light
         h-[40px]

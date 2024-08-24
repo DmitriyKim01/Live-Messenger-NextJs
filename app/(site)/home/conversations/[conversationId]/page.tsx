@@ -6,29 +6,29 @@ import getConversations from "@/app/api/actions/getConversations";
 import Header from "./components/header";
 import Body from "./components/body";
 import FormComponent from "./components/form";
+import { BodyCustom } from "@/components/custom/body";
 
 interface IParams {
   conversationId: string;
 }
 
 const ConversationId = async ({ params }: { params: IParams }) => {
-  console.log(params.conversationId);
   const conversations = await getConversations();
   const conversation = await getConversation(params.conversationId);
   const messages = await getMessages(params.conversationId);
 
   if (!conversation) {
     return (
-      <section className=" p-2 md:p-5  max-md:rounded-sm border bg-background flex  gap-2 flex-1 w-full h-full">
+      <BodyCustom>
         <AsideComponent initialConversations={conversations} />
         <section className="h-full flex-1 border rounded-lg bg-card md:flex hidden justify-center items-center">
           <EmptyState />
         </section>
-      </section>
+      </BodyCustom>
     );
   }
   return (
-    <section className=" p-2 md:p-5  max-md:rounded-sm  border bg-background flex  gap-2 flex-1 w-full md:h-full h-[50%]">
+    <BodyCustom>
       <AsideComponent initialConversations={conversations} />
       <section
         className="h-full
@@ -43,10 +43,10 @@ const ConversationId = async ({ params }: { params: IParams }) => {
                   "
       >
         <Header conversation={conversation} />
-        <Body initialMessages={messages}/>
+        <Body initialMessages={messages} />
         <FormComponent />
       </section>
-    </section>
+    </BodyCustom>
   );
 };
 

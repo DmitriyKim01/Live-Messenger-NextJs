@@ -26,7 +26,9 @@ const AsideComponent: React.FC<UserListProps> = ({ initialConversations }) => {
       className={clsx(
         "h-full p-4  lg:w-80 w-full  rounded-lg  bg-card border block left-0",
 
-        isOpen && conversationId !== "" ? "lg:block w-full left-0 hidden " : "block w-full left-0",
+        isOpen && conversationId !== ""
+          ? "lg:block w-full left-0 hidden "
+          : "block w-full left-0",
         isOpen ? "hidden " : "block w-full left-0"
       )}
     >

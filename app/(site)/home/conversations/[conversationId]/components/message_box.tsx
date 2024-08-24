@@ -43,35 +43,39 @@ const MessageBox: React.FC<MessageBoxProps> = ({ message, isLast }) => {
 
   return (
     <div className={containerClass}>
-
-        <Avatar className={avatarClass}>
-          <AvatarImage
-            src={message.sender.image as string}
-            alt="AV"
-            className="rounded-full"
-          />
-          <AvatarFallback>AV</AvatarFallback>
-          <AvatarStatus />
-        </Avatar>
-        <div className={bodyClass}>
-
-          <div className={messageClass}>
-            {message.image ? (
-              <Image alt="Image" height="288" width="288" src={message.image} className="object-cover cursor-pointer hover:scale-110 transition translate"/> 
-            ) : (
-              message.body
-            )}
+      <Avatar className={avatarClass}>
+        <AvatarImage
+          src={message.sender.image as string}
+          alt="AV"
+          className="rounded-full"
+        />
+        <AvatarFallback>AV</AvatarFallback>
+        <AvatarStatus />
+      </Avatar>
+      <div className={bodyClass}>
+        <div className={messageClass}>
+          {message.image ? (
+            <Image
+              alt="Image"
+              height="288"
+              width="288"
+              src={message.image}
+              className="object-cover cursor-pointer hover:scale-110 transition translate"
+            />
+          ) : (
+            message.body
+          )}
+        </div>
+        <div className="flex items-center gap-1">
+          <div className="text-sm text-muted-foreground">
+            {/* {message.sender.name} */}
           </div>
-          <div className="flex items-center gap-1">
-            <div className="text-sm text-muted-foreground">
-              {/* {message.sender.name} */}
-            </div>
-            <div className="text-xs text-muted-foreground">
-              {format(new Date(message.createdAt), "p")}
-            </div>
+          <div className="text-xs text-muted-foreground">
+            {format(new Date(message.createdAt), "p")}
           </div>
         </div>
       </div>
+    </div>
   );
 };
 

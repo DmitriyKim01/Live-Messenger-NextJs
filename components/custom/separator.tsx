@@ -4,7 +4,9 @@ interface SeparatorComponentProps {
   message: string;
 }
 
-export const SeparatorComponent: React.FC<SeparatorComponentProps> = ({ message}) =>{
+export const SeparatorComponent: React.FC<SeparatorComponentProps> = ({
+  message,
+}) => {
   return (
     <div className="my-4 flex items-center w-full justify-center">
       <Separator className="flex-grow" />

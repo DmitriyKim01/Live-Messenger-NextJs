@@ -12,16 +12,22 @@ export const EmptyState = () => {
         items-center 
         "
     >
-      <div className="
+      <div
+        className="
       text-center
       items-center
       flex
       flex-col
-      ">
-        <h3 className="
+      "
+      >
+        <h3
+          className="
           text-sm 
           text-muted-foreground 
-        ">Select a chat or start a new conversation</h3>
+        "
+        >
+          Select a chat or start a new conversation
+        </h3>
       </div>
     </div>
   );

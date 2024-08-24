@@ -7,7 +7,7 @@ import { useSession } from "next-auth/react";
 import { useState } from "react";
 import clsx from "clsx";
 
-import {format } from "date-fns";
+import { format } from "date-fns";
 
 import {
   Avatar,
@@ -53,18 +53,18 @@ const ConversationBox: React.FC<ConversationBoxProps> = ({
     }
     const seenArray = lastMessage.seen || [];
 
-    if (!userEmail){
+    if (!userEmail) {
       return false;
     }
 
-    return seenArray.filter(user => user.email === userEmail).length !== 0; ;
+    return seenArray.filter((user) => user.email === userEmail).length !== 0;
   }, [userEmail, lastMessage]);
 
   const lastMessageText = useMemo(() => {
     if (lastMessage?.image) {
-      return 'Sent an image';
+      return "Sent an image";
     }
-    if (lastMessage?.body){
+    if (lastMessage?.body) {
       return lastMessage.body;
     }
 
@@ -72,13 +72,12 @@ const ConversationBox: React.FC<ConversationBoxProps> = ({
   }, [lastMessage]);
 
   return (
-    <div className="flex h-full" >
-      {selected && (
-        <Card className="w-[7px]  flex-5 bg-primary mr-1"></Card>
-      )}
+    <div className="flex h-full">
+      {selected && <Card className="w-[7px]  flex-5 bg-primary mr-1"></Card>}
       <div
         onClick={handleClick}
-        className={clsx(` flex-1
+        className={clsx(
+          ` flex-1
           relative
           flex
           items-center
@@ -94,29 +93,40 @@ const ConversationBox: React.FC<ConversationBoxProps> = ({
           truncate
         `,
           selected ? "bg-accent" : ""
-      )}
+        )}
       >
-      <Avatar className=" h-9 w-9 flex-shrink-0 rounded-full bg-primary">
-        <AvatarImage src={otherUser.image as string} alt="AV" className="rounded-full" />
-        <AvatarFallback>AV</AvatarFallback>
-        <AvatarStatus />
-      </Avatar>
-      <div className="min-w-0 flex-1">
-        <div className="focus:outline-none flex flex-col justify-center truncate">
-          <div className="flex justify-between items-center mb-1">
-            <p className="text-sm font-medium leading-none">{conversation.name || otherUser.name}</p>
-            {lastMessage?.createdAt && (
-              <p className="text-sm text-muted-foreground">
-                {format(new Date(lastMessage.createdAt), 'p')}
+        <Avatar className=" h-9 w-9 flex-shrink-0 rounded-full bg-primary">
+          <AvatarImage
+            src={otherUser.image as string}
+            alt="AV"
+            className="rounded-full"
+          />
+          <AvatarFallback>AV</AvatarFallback>
+          <AvatarStatus />
+        </Avatar>
+        <div className="min-w-0 flex-1">
+          <div className="focus:outline-none flex flex-col justify-center truncate">
+            <div className="flex justify-between items-center mb-1">
+              <p className="text-sm font-medium leading-none">
+                {conversation.name || otherUser.name}
               </p>
-            )}
+              {lastMessage?.createdAt && (
+                <p className="text-sm text-muted-foreground">
+                  {format(new Date(lastMessage.createdAt), "p")}
+                </p>
+              )}
+            </div>
+            <p
+              className={clsx(
+                "text-xs ",
+                hasSeen ? "text-muted-foreground" : "text-secondary-foreground"
+              )}
+            >
+              {lastMessageText}
+            </p>
           </div>
-          <p className={clsx("text-xs ", hasSeen ? "text-muted-foreground" : "text-secondary-foreground" )}>
-            {lastMessageText}
-          </p>
         </div>
       </div>
-    </div>
     </div>
   );
 };

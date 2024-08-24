@@ -11,29 +11,32 @@ import { on } from "events";
 import { IoIosImages } from "react-icons/io";
 import { Form } from "@/components/ui/form";
 import MessageInput from "./message_input";
-import {Button} from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import { HiPaperAirplane } from "react-icons/hi";
 import { toast } from "@/components/ui/use-toast";
 
 const FormComponent = () => {
   const { conversationId } = useConversation();
 
-  const {register,
+  const {
+    register,
     handleSubmit,
     setValue,
-    formState: {errors}
-  } = useForm<FieldValues> ({
+    formState: { errors },
+  } = useForm<FieldValues>({
     defaultValues: {
-      message: ''
-    }
+      message: "",
+    },
   });
 
-  const onSubmit: SubmitHandler<FieldValues> =  (data) => {
-    setValue('message', '', {shouldValidate: true});
-    axios.post(`/api/messages`, {...data, conversationId});
+  const onSubmit: SubmitHandler<FieldValues> = (data) => {
+    setValue("message", "", { shouldValidate: true });
+    axios.post(`/api/messages`, { ...data, conversationId });
   };
 
-  return <section className="
+  return (
+    <section
+      className="
     p-2
 
     flex
@@ -43,36 +46,50 @@ const FormComponent = () => {
     w-full
     rounded-lg
    
-  ">
-    <div onClick={() => toast({
-       variant: "destructive",
-       title: "Feature not available",
-       duration: 4000,
-       description: "This feature is not available yet. Please check back later.",
-    })}>
-    <IoIosImages size={40} className="cursor-pointer hover:bg-accent rounded-lg text-primary" />
-    </div>
+  "
+    >
+      <div
+        onClick={() =>
+          toast({
+            variant: "destructive",
+            title: "Feature not available",
+            duration: 4000,
+            description:
+              "This feature is not available yet. Please check back later.",
+          })
+        }
+      >
+        <IoIosImages
+          size={40}
+          className="cursor-pointer hover:bg-accent rounded-lg text-primary"
+        />
+      </div>
 
-   <form onSubmit={handleSubmit(onSubmit)}
-    className="flex items-center gap-2  w-full h-[50px]"
-   >
-    <MessageInput 
-      id="message"
-      register={register}
-      errors={errors}
-      required
-      placeholder="Type a message:"
-    />
-    <Button type="submit" className="
+      <form
+        onSubmit={handleSubmit(onSubmit)}
+        className="flex items-center gap-2  w-full h-[50px]"
+      >
+        <MessageInput
+          id="message"
+          register={register}
+          errors={errors}
+          required
+          placeholder="Type a message:"
+        />
+        <Button
+          type="submit"
+          className="
       rounded-lg
       p-2
       cursor-pointer
       transition
-    ">
-      <HiPaperAirplane size={24} className="h-full w-auto"/>
-    </Button>
-   </form>
-  </section>;
+    "
+        >
+          <HiPaperAirplane size={24} className="h-full w-auto" />
+        </Button>
+      </form>
+    </section>
+  );
 };
 
 export default FormComponent;

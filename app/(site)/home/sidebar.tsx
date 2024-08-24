@@ -1,6 +1,11 @@
 "use client";
 import React, { useEffect, useState } from "react";
-import { Sidebar, SidebarBody, SidebarLink, SidebarLinkAvatar} from "@/components/ui/sidebar";
+import {
+  Sidebar,
+  SidebarBody,
+  SidebarLink,
+  SidebarLinkAvatar,
+} from "@/components/ui/sidebar";
 import { cn } from "@/lib/utils";
 import { useRoutes } from "@/app/(site)/hooks/useRoutes";
 
@@ -15,14 +20,13 @@ interface SidebarProps {
 
 export const SidebarComponent: React.FC<SidebarProps> = ({
   children,
-  currentUser
+  currentUser,
 }) => {
   const routes = useRoutes();
 
-
   const [open, setOpen] = useState(false);
-  const {setTheme} = useTheme();
-  
+  const { setTheme } = useTheme();
+
   useEffect(() => {
     setTheme("dark");
   }, []);
@@ -72,6 +76,5 @@ export const SidebarComponent: React.FC<SidebarProps> = ({
     </nav>
   );
 };
-
 
 export default SidebarComponent;

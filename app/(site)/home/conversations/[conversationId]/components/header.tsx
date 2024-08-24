@@ -76,16 +76,16 @@ const Header: React.FC<HeaderProps> = ({ conversation }) => {
                         font-light
                         text-muted-foreground
                       "
-                        >
+          >
             {statusText}
           </div>
         </div>
       </div>
 
-      <HiEllipsisHorizontal 
-      size={24}
-      onClick={() => {}}
-      className="
+      <HiEllipsisHorizontal
+        size={24}
+        onClick={() => {}}
+        className="
         text-secondary-foreground
         cursor-pointer
         hover:text-accent-foreground
