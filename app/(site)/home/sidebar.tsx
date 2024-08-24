@@ -31,7 +31,7 @@ export const SidebarComponent: React.FC<SidebarProps> = ({
     <nav
       className={cn(
         " flex flex-col md:flex-row bg-background w-full flex-1  mx-auto border border-neutral-200 dark:border-neutral-700 overflow-hidden",
-        "h-full" // for your use case, use `h-screen` instead of `h-[60vh]`
+        "h-screen" // for your use case, use `h-screen` instead of `h-[60vh]`
       )}
     >
       <Sidebar open={open} setOpen={setOpen}>

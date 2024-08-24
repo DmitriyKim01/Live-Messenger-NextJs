@@ -14,8 +14,7 @@ const AsideComponent: React.FC<UserListProps> = ({users}) => {
     <aside className="
     h-full 
     p-4
-    lg:w-80 
-    md:w-60 
+    md:w-80 
     w-full 
     rounded-lg  
     bg-card

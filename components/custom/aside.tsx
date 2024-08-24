@@ -24,15 +24,15 @@ const AsideComponent: React.FC<UserListProps> = ({ initialConversations }) => {
   return (
     <aside
       className={clsx(
-        "h-full p-4  md:w-80 w-full rounded-lg  bg-card border block left-0",
+        "h-full p-4  lg:w-80 w-full  rounded-lg  bg-card border block left-0",
 
-        isOpen && conversationId !== "" ? "md:block w-full left-0 hidden " : "block w-full left-0",
+        isOpen && conversationId !== "" ? "lg:block w-full left-0 hidden " : "block w-full left-0",
         isOpen ? "hidden " : "block w-full left-0"
       )}
     >
       <div className="flex flex-col gap-2">
         <div className="flex-col">
-          <div className="flex justify-between items-center">
+          <div className="flex justify-between items-center ">
             <div className='className="scroll-m-20 text-xl font-semibold tracking-tight '>
               Messages
             </div>
@@ -40,7 +40,7 @@ const AsideComponent: React.FC<UserListProps> = ({ initialConversations }) => {
               <MdOutlineGroupAdd size={20} />
             </div>
           </div>
-          <Separator orientation="horizontal" className="my-4 bg-primary" />
+          <Separator orientation="horizontal" className="my-5 bg-primary" />
         </div>
         {items.map((conversation) => (
           <ConversationBox

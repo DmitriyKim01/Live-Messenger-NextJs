@@ -6,7 +6,7 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs))
 }
 
-export function WithErrorHandling(handler: (request: Request) => Promise<NextResponse>) {
+export function WithErrorHandling(handler: (request: Request, params?: any) => Promise<NextResponse>) {
   return async (request: Request) => {
       try {
           return await handler(request);

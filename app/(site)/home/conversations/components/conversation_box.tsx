@@ -83,15 +83,18 @@ const ConversationBox: React.FC<ConversationBoxProps> = ({
           flex
           items-center
           space-x-3
-          bg-muted
           border
-          hover:border-primary
           p-3
           hover:bg-accent
           rounded-lg
           transition
           cursor-pointer
-        `)}
+          text-ellipsis 
+          overflow-hidden
+          truncate
+        `,
+          selected ? "bg-accent" : ""
+      )}
       >
       <Avatar className=" h-9 w-9 flex-shrink-0 rounded-full bg-primary">
         <AvatarImage src={otherUser.image as string} alt="AV" className="rounded-full" />
@@ -99,7 +102,7 @@ const ConversationBox: React.FC<ConversationBoxProps> = ({
         <AvatarStatus />
       </Avatar>
       <div className="min-w-0 flex-1">
-        <div className="focus:outline-none flex flex-col justify-center">
+        <div className="focus:outline-none flex flex-col justify-center truncate">
           <div className="flex justify-between items-center mb-1">
             <p className="text-sm font-medium leading-none">{conversation.name || otherUser.name}</p>
             {lastMessage?.createdAt && (
@@ -108,7 +111,7 @@ const ConversationBox: React.FC<ConversationBoxProps> = ({
               </p>
             )}
           </div>
-          <p className="text-xs text-muted-foreground">
+          <p className={clsx("text-xs ", hasSeen ? "text-muted-foreground" : "text-secondary-foreground" )}>
             {lastMessageText}
           </p>
         </div>
