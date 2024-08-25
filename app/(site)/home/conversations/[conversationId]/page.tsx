@@ -3,10 +3,8 @@ import AsideComponent from "@/app/(site)/home/conversations/components/aside";
 import getMessages from "@/app/api/actions/getMessages";
 import EmptyState from "@/components/custom/empty";
 import getConversations from "@/app/api/actions/getConversations";
-import Header from "./components/header";
-import Body from "./components/body";
-import FormComponent from "./components/form";
 import { BodyCustom } from "@/app/(site)/home/components/body";
+import ClientSideComponent from "./components/body_drawer";
 
 interface IParams {
   conversationId: string;
@@ -30,22 +28,7 @@ const ConversationId = async ({ params }: { params: IParams }) => {
   return (
     <BodyCustom>
       <AsideComponent list={conversations}  type="conversations" />
-      <section
-        className="h-full
-                  flex-1 
-                  border 
-                  rounded-lg
-                  bg-card 
-                  flex  
-                  items-center 
-                  flex-col 
-                  p-2
-                  "
-      >
-        <Header conversation={conversation} />
-        <Body initialMessages={messages} />
-        <FormComponent />
-      </section>
+      <ClientSideComponent conversation={conversation} initialMessages={messages} />
     </BodyCustom>
   );
 };

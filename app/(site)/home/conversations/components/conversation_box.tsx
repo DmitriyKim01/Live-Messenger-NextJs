@@ -90,7 +90,7 @@ const ConversationBox: React.FC<ConversationBoxProps> = ({
           overflow-hidden
           truncate
         `,
-          selected ? "bg-accent" : ""
+          selected ? "bg-accent" : "bg-secondary"
         )}
       >
         <Avatar className=" h-9 w-9 flex-shrink-0 rounded-full bg-primary">

@@ -1,8 +1,9 @@
 "use client";
+
 import useOtherUser from "@/app/(site)/hooks/useOtherUser";
 import { Conversation, User } from "@prisma/client";
 import Link from "next/link";
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { HiChevronLeft } from "react-icons/hi";
 import {
   Avatar,
@@ -16,10 +17,13 @@ interface HeaderProps {
   conversation: Conversation & {
     users: User[];
   };
+  isDrawerOpen: boolean;
+  setDrawerOpen: (open: boolean) => void;
 }
 
-const Header: React.FC<HeaderProps> = ({ conversation }) => {
+const Header: React.FC<HeaderProps> = ({ conversation, isDrawerOpen, setDrawerOpen }) => {
   const otherUser = useOtherUser(conversation);
+
   const statusText = useMemo(() => {
     if (conversation.isGroup) {
       return `${conversation.users.length} participants`;
@@ -31,7 +35,7 @@ const Header: React.FC<HeaderProps> = ({ conversation }) => {
       className="
       w-full
       flex
-      bg-secondary
+      bg-accent
       sm:px-4
       py-3
       px-4
@@ -79,8 +83,8 @@ const Header: React.FC<HeaderProps> = ({ conversation }) => {
 
       <HiEllipsisHorizontal
         size={24}
-        onClick={() => {}}
-        className="text-secondary-foreground cursor-pointer hover:text-accent-foreground transition"/>
+        onClick={() => setDrawerOpen(!isDrawerOpen) }
+        className="text-secondary-foreground cursor-pointer hover:text-accent-foreground transition xl:hidden block"/>
     </section>
   );
 };
