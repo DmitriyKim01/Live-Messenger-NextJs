@@ -50,9 +50,12 @@ const MessageBox: React.FC<MessageBoxProps> = ({ message, isLast }) => {
           className="rounded-full"
         />
         <AvatarFallback>AV</AvatarFallback>
-        <AvatarStatus />
+        <AvatarStatus  />
       </Avatar>
       <div className={bodyClass}>
+      <div className="text-xs text-muted-foreground">
+            {format(new Date(message.createdAt), "p")}
+          </div>
         <div className={messageClass}>
           {message.image ? (
             <Image
@@ -70,9 +73,13 @@ const MessageBox: React.FC<MessageBoxProps> = ({ message, isLast }) => {
           <div className="text-sm text-muted-foreground">
             {/* {message.sender.name} */}
           </div>
-          <div className="text-xs text-muted-foreground">
-            {format(new Date(message.createdAt), "p")}
-          </div>
+
+          {seenList.length !== 0 && isLast && isOwn &&  (
+            <div className="text-xs text-muted-foreground">
+             
+              Seen by {seenList}
+            </div>
+          )}
         </div>
       </div>
     </div>

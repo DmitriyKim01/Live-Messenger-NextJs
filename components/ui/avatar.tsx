@@ -4,6 +4,7 @@ import * as React from "react"
 import * as AvatarPrimitive from "@radix-ui/react-avatar"
 
 import { cn } from "@/lib/utils"
+import clsx from "clsx"
 
 const Avatar = React.forwardRef<
   React.ElementRef<typeof AvatarPrimitive.Root>,
@@ -47,22 +48,21 @@ const AvatarFallback = React.forwardRef<
 ))
 AvatarFallback.displayName = AvatarPrimitive.Fallback.displayName
 
-export const AvatarStatus = () =>{
+
+export const AvatarStatus= () =>{
   return (<span
-    className="
-      absolute
+    className={clsx(` absolute
       block
       rounded-full
-      bg-green-500
       ring-2
       ring-secondary-foreground
+      bg-green-500
       top-0
       right-0
       h-3
       w-2
       md:h-3
-      md:w-3
-    "
+      md:w-3`)}
   ></span>)
 }
 

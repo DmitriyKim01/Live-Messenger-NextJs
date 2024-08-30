@@ -3,7 +3,7 @@
 import useOtherUser from "@/app/(site)/hooks/useOtherUser";
 import { Conversation, User } from "@prisma/client";
 import { format } from "date-fns";
-import { useMemo } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
 
 import {
@@ -26,6 +26,20 @@ import {
 import { HiChevronLeft } from "react-icons/hi2";
 import { IoTrash } from "react-icons/io5";
 
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog"
+import { useRouter } from "next/navigation";
+import useConversation from "@/app/(site)/hooks/useConversation";
+import axios from "axios";
+import { toast } from "@/components/ui/use-toast";
+
 interface ProfileDrawerProps {
   isOpen: boolean;
   setOpen: (open: boolean) => void;
@@ -42,6 +56,33 @@ export const ProfileDrawer: React.FC<ProfileDrawerProps> = ({
   data,
 }) => {
   const otherUser = useOtherUser(data);
+  const [isDelete, setIsDelete] = useState(false);
+  const router = useRouter();
+  const { conversationId } = useConversation();
+  const [isLoading, setIsLoading]= useState(false);
+
+  const onDelete = useCallback(() => {
+    setIsLoading(true);
+    axios.delete(`/api/conversations/${conversationId}`)
+    .then(() => {
+      onClose();
+      router.push("/home/conversations");
+      router.refresh();
+    })
+    .catch((error) => {
+      console.log(error);
+      toast({
+        title: "Something went wrong",
+        description: "Error while deleting chat!",
+        duration: 5000,
+        variant: "destructive",
+      })
+    })
+    .finally(() => {
+      setIsLoading(false);
+    })
+  }, [conversationId, router, onClose]);
+
   const joinedDate = useMemo(() => {
     return format(new Date(otherUser.createdAt), "PP");
   }, [otherUser.createdAt]);
@@ -58,14 +99,23 @@ export const ProfileDrawer: React.FC<ProfileDrawerProps> = ({
     return "Active";
   }, [data]);
 
-  if (!isOpen) {
-    console.log("Drawer is not open");
-  } else {
-    console.log("Drawer is open");
-  }
-
   return (
     <>
+
+<Dialog open={isDelete} onOpenChange={setIsDelete}>
+      <DialogContent className="sm:max-w-[425px]">
+        <DialogHeader>
+          <DialogTitle>Delete Chat</DialogTitle>
+          <DialogDescription>
+            Are you sure you want to delete this chat?
+          </DialogDescription>
+        </DialogHeader>
+        <DialogFooter>
+          <Button onClick={onDelete} className="bg-destructive">Delete Chat</Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+
       <aside className=" xl:w-80 xl:flex p-2 gap-2  flex-col hidden h-full justify-start bg-card border rounded-lg">
         <section className="w-full h-48 flex gap-1 flex-col justify-center items-center border rounded-lg">
           <Avatar className=" h-10 w-10 flex-shrink-0 rounded-full bg-primary mr-2">
@@ -108,7 +158,7 @@ export const ProfileDrawer: React.FC<ProfileDrawerProps> = ({
         </section>
         <section className="w-full flex  h-12 mb-4 justify-center">
           <Button
-            onClick={onClose}
+            onClick={() => { onClose(); setIsDelete(!isDelete); }}
             className="p-0 w-full h-10 bg-destructive flex items-center justify-center"
           >
             <IoTrash size={20} />
@@ -172,7 +222,7 @@ export const ProfileDrawer: React.FC<ProfileDrawerProps> = ({
               <DrawerClose>
                 <div className="w-full flex items-center justify-end">
                   <Button
-                    onClick={onClose}
+                    onClick={() => { onClose(); setIsDelete(!isDelete); }}
                     className="p-0 w-32 h-10 bg-destructive flex items-center justify-center"
                   >
                     <IoTrash size={20} />

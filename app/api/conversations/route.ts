@@ -2,6 +2,7 @@ import getCurrentUser from "@/app/api/actions/getCurrentUser";
 import { NextResponse } from "next/server";
 import prisma from "@/prisma/prismadb";
 import { WithErrorHandling } from "@/lib/utils";
+import { pusherServer } from "@/lib/pusher";
 
 export async function AddConversation(request: Request) {
   const currentUser = await getCurrentUser();
@@ -36,6 +37,11 @@ export async function AddConversation(request: Request) {
         users: true,
       },
     });
+    newConversation.users.forEach((user) => {
+      if (user.email){
+        pusherServer.trigger(user.email, 'conversation:new', newConversation);
+      }
+    })
     return NextResponse.json(newConversation);
   }
 
@@ -79,6 +85,13 @@ export async function AddConversation(request: Request) {
       users: true,
     },
   });
+
+  newConversation.users.map((user) => {
+    if (user.email){
+      pusherServer.trigger(user.email, 'conversation:new', newConversation);
+    }
+  });
+  
   return NextResponse.json(newConversation);
 }
 

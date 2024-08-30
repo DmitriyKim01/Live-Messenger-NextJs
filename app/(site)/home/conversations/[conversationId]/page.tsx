@@ -5,6 +5,7 @@ import EmptyState from "@/components/custom/empty";
 import getConversations from "@/app/api/actions/getConversations";
 import { BodyCustom } from "@/app/(site)/home/components/body";
 import ClientSideComponent from "./components/body_drawer";
+import getUsers from "@/app/api/actions/getUsers";
 
 interface IParams {
   conversationId: string;
@@ -18,7 +19,7 @@ const ConversationId = async ({ params }: { params: IParams }) => {
   if (!conversation) {
     return (
       <BodyCustom>
-        <AsideComponent list={conversations} type="conversations" />
+        <AsideComponent  list={conversations} type="conversations" />
         <section className="h-full flex-1 border rounded-lg bg-card md:flex hidden justify-center items-center">
           <EmptyState />
         </section>

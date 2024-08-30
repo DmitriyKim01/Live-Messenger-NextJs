@@ -31,6 +31,7 @@ const ConversationBox: React.FC<ConversationBoxProps> = ({
   const session = useSession();
   const router = useRouter();
 
+
   const handleClick = useCallback(() => {
     setIsLoading(true);
     router.push(`/home/conversations/${conversation.id}`);
@@ -70,7 +71,7 @@ const ConversationBox: React.FC<ConversationBoxProps> = ({
   }, [lastMessage]);
 
   return (
-    <div className="flex h-full">
+    <div className={clsx("flex h-full" )}>
       {selected && <Card className="w-[7px]  flex-5 bg-primary mr-1"></Card>}
       <div
         onClick={handleClick}
@@ -100,7 +101,7 @@ const ConversationBox: React.FC<ConversationBoxProps> = ({
             className="rounded-full"
           />
           <AvatarFallback>AV</AvatarFallback>
-          <AvatarStatus />
+          <AvatarStatus  />
         </Avatar>
         <div className="min-w-0 flex-1">
           <div className="focus:outline-none flex flex-col justify-center truncate">
