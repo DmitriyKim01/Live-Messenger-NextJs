@@ -9,7 +9,6 @@ import {
 import { cn } from "@/lib/utils";
 import { useRoutes } from "@/app/(site)/hooks/useRoutes";
 
-import { useTheme } from "next-themes";
 import { Logo, LogoIcon } from "@/components/custom/logo";
 import { User } from "@prisma/client";
 
