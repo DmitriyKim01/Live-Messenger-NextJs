@@ -1,9 +1,8 @@
 import bcrypt from "bcrypt";
 import prisma from "@/prisma/prismadb";
 import { NextResponse } from "next/server";
-import { WithErrorHandling } from "@/lib/utils";
 
-export async function RegisterUser(request: Request) {
+export async function POST(request: Request) {
     const body = await request.json();
     const{
         emailAddress,
@@ -28,4 +27,3 @@ export async function RegisterUser(request: Request) {
     return NextResponse.json(user);
 }
 
-export const POST = WithErrorHandling(RegisterUser);

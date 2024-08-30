@@ -4,7 +4,7 @@ import prisma from "@/prisma/prismadb";
 import { WithErrorHandling } from "@/lib/utils";
 import { pusherServer } from "@/lib/pusher";
 
-export async function AddConversation(request: Request) {
+export async function POST(request: Request) {
   const currentUser = await getCurrentUser();
   const body = await request.json();
   const { userId, isGroup, members, name } = body;
@@ -91,8 +91,8 @@ export async function AddConversation(request: Request) {
       pusherServer.trigger(user.email, 'conversation:new', newConversation);
     }
   });
-  
+
   return NextResponse.json(newConversation);
 }
 
-export const POST = WithErrorHandling(AddConversation);
+

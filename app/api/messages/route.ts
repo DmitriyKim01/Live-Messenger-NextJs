@@ -4,7 +4,7 @@ import getCurrentUser from "../actions/getCurrentUser";
 import prisma from "@/prisma/prismadb";
 import {pusherServer} from "@/lib/pusher";
 
-export async function SaveMessage(request: Request) {
+export async function POST(request: Request) {
   const currentUser = await getCurrentUser();
   const body = await request.json();
   const { message, image, conversationId } = body;
@@ -71,4 +71,3 @@ export async function SaveMessage(request: Request) {
   return NextResponse.json(newMessage);
 }
 
-export const POST = WithErrorHandling(SaveMessage);
