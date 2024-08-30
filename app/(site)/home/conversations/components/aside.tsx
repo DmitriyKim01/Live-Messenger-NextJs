@@ -86,7 +86,7 @@ const AsideComponent: React.FC<UserListProps> = ({ list, type, users }) => {
       pusherClient.unbind('conversation:update', updateHandler);
       pusherClient.unbind('conversation:remove', removeHandler);
     }
-  },[pusherKey, conversationId, router]);
+  },[pusherKey, conversationId, router, list]);
 
   return (
     <>

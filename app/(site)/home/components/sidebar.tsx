@@ -25,11 +25,6 @@ export const SidebarComponent: React.FC<SidebarProps> = ({
   const routes = useRoutes();
 
   const [open, setOpen] = useState(false);
-  const { setTheme } = useTheme();
-
-  useEffect(() => {
-    setTheme("dark");
-  }, []);
 
   return (
     <nav

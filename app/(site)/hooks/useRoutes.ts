@@ -75,7 +75,7 @@ export const useRoutes = () => {
         icon: HiArrowLeftOnRectangle,
       },
     ],
-    [pathname, conversationId]
+    [pathname, conversationId, setTheme]
   );
 
   return routes;
