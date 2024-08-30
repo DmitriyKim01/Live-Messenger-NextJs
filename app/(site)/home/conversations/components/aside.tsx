@@ -9,7 +9,7 @@ import { useRouter } from "next/navigation";
 import { MdOutlineGroupAdd } from "react-icons/md";
 import ConversationBox from "./conversation_box";
 import GroupDialog from "./group_dialog";
-import { User } from "@prisma/client";
+import type { User } from "@prisma/client";
 import SkeletonConversationBox from "./skeleton_box";
 import { useSession } from "next-auth/react";
 import { pusherClient } from "@/lib/pusher";

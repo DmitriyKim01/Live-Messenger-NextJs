@@ -1,6 +1,6 @@
 "use client";
 
-import { User } from "@prisma/client";
+import type { User } from "@prisma/client";
 import { useRouter } from "next/navigation";
 import { useCallback } from "react";
 import axios from "axios";

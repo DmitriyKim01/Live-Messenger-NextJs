@@ -1,7 +1,7 @@
 import { useSession } from "next-auth/react";
 import { useMemo } from "react";
 import { FullConversationType } from "@/lib/types";
-import { Conversation, User } from "@prisma/client";
+import type { Conversation, User } from "@prisma/client";
 
 const useOtherUser = (conversation: FullConversationType | Conversation & {users: User[]}) => {
     const { data: session } = useSession();

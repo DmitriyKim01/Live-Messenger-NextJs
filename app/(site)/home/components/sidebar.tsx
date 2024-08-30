@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
 import { useRoutes } from "@/app/(site)/hooks/useRoutes";
 
 import { Logo, LogoIcon } from "@/components/custom/logo";
-import { User } from "@prisma/client";
+import type { User } from "@prisma/client";
 
 interface SidebarProps {
   children: React.ReactNode;

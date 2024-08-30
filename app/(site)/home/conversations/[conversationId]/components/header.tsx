@@ -1,7 +1,7 @@
 "use client";
 
 import useOtherUser from "@/app/(site)/hooks/useOtherUser";
-import { Conversation, User } from "@prisma/client";
+import type { Conversation, User } from "@prisma/client";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { HiChevronLeft } from "react-icons/hi";

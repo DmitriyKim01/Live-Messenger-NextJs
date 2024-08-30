@@ -1,7 +1,7 @@
 "use client";
 
 import useOtherUser from "@/app/(site)/hooks/useOtherUser";
-import { Conversation, User } from "@prisma/client";
+import type { Conversation, User } from "@prisma/client";
 import { format } from "date-fns";
 import { useCallback, useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";

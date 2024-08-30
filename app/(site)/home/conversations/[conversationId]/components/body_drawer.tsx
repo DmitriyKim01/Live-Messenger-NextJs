@@ -3,7 +3,7 @@
 import Header from "./header";
 import Body from "./body";
 import FormComponent from "./form";
-import { Conversation, User } from "@prisma/client";
+import type { Conversation, User } from "@prisma/client";
 import { FullMessageType } from "@/lib/types";
 import ProfileDrawer from "./profile_drawer";
 import { useState } from "react";
