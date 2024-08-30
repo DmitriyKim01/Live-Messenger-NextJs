@@ -1,4 +1,4 @@
-import { AuthForm } from "@/app/(site)/(index)/components/form"
+import { AuthForm } from "@/app/(site)/(index)/components/form";
 import { SeparatorComponent } from "@/components/custom/separator";
 import { SocialForm } from "@/app/(site)/(index)/components/social_form";
 import { AuthFormType } from "@/app/(site)/(index)/components/tabs";
@@ -18,7 +18,7 @@ import {
 
 export const CardComponent: React.FC<AuthFormProps> = ({ type }) => {
   return (
-      <Card>
+    <Card>
       <CardHeader>
         <CardTitle>{type}</CardTitle>
         <CardDescription>
@@ -27,7 +27,7 @@ export const CardComponent: React.FC<AuthFormProps> = ({ type }) => {
       </CardHeader>
 
       <CardContent className="space-y-2 pb-2">
-        <AuthForm type={type}  />
+        <AuthForm type={type} />
       </CardContent>
 
       <CardFooter className="flex flex-col justify-center">

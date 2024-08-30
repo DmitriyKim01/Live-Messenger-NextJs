@@ -3,21 +3,22 @@
 import * as z from "zod";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { AuthFormType, LOGIN, REGISTER } from "@/app/(site)/(index)/components/tabs";
+import {
+  AuthFormType,
+  LOGIN,
+  REGISTER,
+} from "@/app/(site)/(index)/components/tabs";
 import { Button } from "@/components/ui/button";
 import { Form } from "@/components/ui/form";
 import { Loader2 } from "lucide-react";
 import axios from "axios";
 import { toast } from "@/components/ui/use-toast";
 
-import {
-  loginFormSchema,
-  registerFormSchema,
-} from "@/lib/types/schemas";
+import { loginFormSchema, registerFormSchema } from "@/lib/types/schemas";
 
 import { FormFieldComponent } from "@/app/(site)/(index)/components/form_field";
 import { useMutation } from "react-query";
-import { signIn,  useSession } from "next-auth/react";
+import { signIn, useSession } from "next-auth/react";
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 
@@ -39,7 +40,7 @@ export const AuthForm: React.FC<AuthFormProps> = ({ type }) => {
   const session = useSession();
   const router = useRouter();
   useEffect(() => {
-    if (session?.status === "authenticated"){
+    if (session?.status === "authenticated") {
       router.push("/home/conversations");
     }
   }, [session?.status, router]);
@@ -86,7 +87,7 @@ export const AuthForm: React.FC<AuthFormProps> = ({ type }) => {
       onSuccess: async (data: any, credentials: z.infer<typeof schema>) => {
         const result = await signIn("credentials", {
           email: data.email,
-          password: credentials.password
+          password: credentials.password,
         });
 
         if (result?.error) {
