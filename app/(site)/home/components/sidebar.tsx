@@ -28,7 +28,7 @@ export const SidebarComponent: React.FC<SidebarProps> = ({
   return (
     <nav
       className={cn(
-        " flex flex-col md:flex-row bg-background w-full flex-1  mx-auto border border-neutral-200 dark:border-neutral-700 overflow-hidden",
+        "flex flex-col md:flex-row bg-background w-full flex-1  mx-auto border border-neutral-200 dark:border-neutral-700 overflow-hidden",
         "h-screen" // for your use case, use `h-screen` instead of `h-[60vh]`
       )}
     >

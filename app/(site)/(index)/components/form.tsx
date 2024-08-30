@@ -41,7 +41,7 @@ export const AuthForm: React.FC<AuthFormProps> = ({ type }) => {
   const router = useRouter();
   useEffect(() => {
     if (session?.status === "authenticated") {
-      router.push("/home/conversations");
+      router.push("/home/users");
     }
   }, [session?.status, router]);
 
@@ -64,7 +64,7 @@ export const AuthForm: React.FC<AuthFormProps> = ({ type }) => {
           duration: 3000,
           description: "You are now logged in",
         });
-        router.push("/home/conversations");
+        router.push("/home/users");
       },
       onError: (error: Error) => {
         console.log(error);
@@ -103,7 +103,7 @@ export const AuthForm: React.FC<AuthFormProps> = ({ type }) => {
             duration: 3000,
             description: "You are now logged in",
           });
-          router.push("/home/conversations");
+          router.push("/home/users");
         }
       },
       onError: (error) => {
