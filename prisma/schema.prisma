@@ -19,7 +19,7 @@ model User {
   email          String?   @unique
   name           String?
   emailVerified  DateTime?
-  image          String?   @default("http://localhost:3000/images/default.png")
+  image          String?   @default("http://localhost:3000/images/default.svg")
   hashedPassword String?
   createdAt      DateTime  @default(now())
   updatedAt      DateTime  @updatedAt
