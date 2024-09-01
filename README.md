@@ -189,7 +189,3 @@ The network infrastructure of my demo:
 ## Authors
 
 - [@DmitriyKim01](https://gitlab.com/DmitriyKim01)
-
----
-
-This revised version corrects spelling and syntax issues and improves readability and consistency.
