@@ -109,13 +109,13 @@ The network infrastructure of my demo:
     PUSHER_SECRET="changeme"
     ```
 
-4.5. **Generate Prisma Client**
+5. **Generate Prisma Client**
 
     ```bash
     npx prisma generate
     ```
 
-5. **Install Dockerfile**
+6. **Install Dockerfile**
 
     For my deployment, I used the official [Dockerfile](https://github.com/vercel/next.js/tree/canary/examples/with-docker) provided by [Vercel](https://vercel.com/).
 
@@ -123,13 +123,13 @@ The network infrastructure of my demo:
     https://github.com/vercel/next.js/blob/canary/examples/with-docker/Dockerfile
     ```
 
-6. **Build the Docker container**
+7. **Build the Docker container**
 
     ```bash
     docker build ./ -t <container name>
     ```
 
-7. **Run the Docker container**
+8. **Run the Docker container**
 
     *If you want to run your container in detached mode, add the `-d` option before `<container name>`*
 
@@ -137,7 +137,7 @@ The network infrastructure of my demo:
     docker run -p <external port>:<docker local port> <container name>
     ```
 
-8. **Check in the browser if the website is working**
+9. **Check in the browser if the website is working**
 
     ```http
     http://localhost:3000
