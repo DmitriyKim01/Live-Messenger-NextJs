@@ -109,6 +109,12 @@ The network infrastructure of my demo:
     PUSHER_SECRET="changeme"
     ```
 
+4.5. **Generate Prisma Client**
+
+    ```bash
+    npx prisma generate
+    ```
+
 5. **Install Dockerfile**
 
     For my deployment, I used the official [Dockerfile](https://github.com/vercel/next.js/tree/canary/examples/with-docker) provided by [Vercel](https://vercel.com/).
