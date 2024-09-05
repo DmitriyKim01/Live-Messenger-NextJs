@@ -30,7 +30,7 @@ This is my second project using the Next.js framework. Due to time constraints a
 
 ## Goals
 
-### Implemented
+### Achieved
 - [x] User authentication with JWT tokens
 - [x] Social login with Google and GitHub
 - [x] Get used to NextJs workflow
