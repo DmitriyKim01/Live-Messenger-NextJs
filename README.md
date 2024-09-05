@@ -114,6 +114,9 @@ The network infrastructure of my demo:
     ```bash
     npx prisma generate
     ```
+    ```bash
+    npx prisma db push
+    ```
 
 6. **Install Dockerfile**
 
