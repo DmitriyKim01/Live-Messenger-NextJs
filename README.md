@@ -112,9 +112,6 @@ The network infrastructure of my demo:
 5. **Generate Prisma Client**
 
     ```bash
-    npx prisma generate
-    ```
-    ```bash
     npx prisma db push
     ```
 
