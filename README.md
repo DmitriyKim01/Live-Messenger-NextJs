@@ -25,14 +25,15 @@ Here is a small example of how I implemented this feature in the login page:
 
 This is my second project using the Next.js framework. Due to time constraints and limited experience, some features from the original planning were not implemented. As a result, there may be a few missing features or minor bugs. Thank you for your understanding.
 
-* If you are interested in which features were implemented or not, please refer to the [Features](#features) section.
+* If you are interested in which features were implemented or not, please refer to the [Goals](#goals) section.
 
 
-## Features
+## Goals
 
 ### Implemented
 - [x] User authentication with JWT tokens
 - [x] Social login with Google and GitHub
+- [x] Get used to NextJs workflow
 - [x] Real-time messaging
 - [x] Light/Dark mode
 - [x] Chat management
