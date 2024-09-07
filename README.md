@@ -2,7 +2,9 @@
 
 ## Overview
 
-**Messenger Next.js** is a full-stack web application that enables real-time messaging, user friendly interface, responsive design, and so much more! 
+**Messenger Next.js** is a full-stack web application that enables real-time messaging, user friendly interface, and responsive design. 
+
+![App Screenshot](./screenshots/animation.gif)
 
 ## Demo
 
@@ -10,7 +12,6 @@
 
 [Go to Screenshots](#screenshots)
 
-![App Screenshot](./screenshots/home_view.png)
 
 ## Why I Chose Next.js for This Project
 
